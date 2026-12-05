@@ -1,0 +1,506 @@
+:host {
+  --ug-primary: var(--ug-color-primary);
+  --ug-secondary: var(--ug-color-secondary);
+  --ug-accent: var(--ug-color-accent);
+  --ug-background: var(--ug-color-background);
+  --ug-border: var(--ug-color-border);
+  --ug-text: var(--ug-color-text);
+
+  display: block;
+  font-family: var(--ug-font-family);
+  color: var(--ug-text);
+}
+* {
+  box-sizing: border-box;
+}
+
+.pagina-inscripciones {
+  min-height: 100vh;
+  padding: 32px 24px;
+  background: var(--ug-background);
+}
+
+.contenido-inscripciones {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.encabezado-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.encabezado-texto h1 {
+  margin: 6px 0 8px;
+  color: var(--ug-primary);
+  font-size: 29px;
+  font-weight: 700;
+}
+
+.encabezado-texto p {
+  margin: 0;
+  color: #64748B;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.etiqueta-superior {
+  color: var(--ug-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.btn {
+  min-height: 43px;
+  padding: 0 20px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-primario {
+  background: var(--ug-secondary) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--ug-secondary);
+}
+
+.btn-primario:hover {
+  background: var(--ug-primary) !important;
+  box-shadow: 0 3px 10px rgba(11, 59, 130, 0.16);
+}
+
+.btn-secundario {
+  background: #FFFFFF;
+  color: var(--ug-primary);
+  border: 1px solid var(--ug-secondary);
+}
+
+.btn-secundario:hover {
+  background: #EFF6FF;
+}
+
+.btn-nueva {
+  flex-shrink: 0;
+}
+
+.tarjeta-listado {
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid var(--ug-border);
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(11, 59, 130, 0.05);
+}
+
+.titulo-listado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.titulo-listado h2 {
+  margin: 0 0 6px;
+  color: var(--ug-primary);
+  font-size: 21px;
+}
+
+.titulo-listado p {
+  margin: 0;
+  color: #64748B;
+  font-size: 13px;
+}
+
+.total-registros {
+  padding: 8px 13px;
+  background: #EAF5FC;
+  color: var(--ug-primary);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.barra-herramientas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.campo-busqueda {
+  flex: 1;
+  max-width: 450px;
+}
+
+.campo-busqueda input {
+  width: 100%;
+  height: 46px;
+  padding: 0 15px;
+  border: 1px solid #CCD8E5;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--ug-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.campo-busqueda input:focus,
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--ug-secondary);
+  box-shadow: 0 0 0 3px rgba(47, 181, 217, 0.15);
+}
+
+.contador {
+  color: #64748B;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid var(--ug-border);
+  border-radius: 11px;
+}
+
+table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #EAF2FC;
+}
+
+th {
+  padding: 16px;
+  color: var(--ug-primary);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+td {
+  padding: 16px;
+  border-top: 1px solid #E6ECF2;
+  color: #334155;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background: #F8FBFF;
+}
+
+.datos-estudiante strong {
+  display: block;
+  color: var(--ug-text);
+  font-size: 13px;
+}
+
+.datos-estudiante span {
+  display: block;
+  margin-top: 5px;
+  color: #64748B;
+  font-size: 12px;
+}
+
+.estado {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado-confirmada {
+  background: #E7F7EF;
+  color: #166342;
+}
+
+.estado-pendiente {
+  background: #FFF5DA;
+  color: #795000;
+}
+
+.estado-cancelada {
+  background: #FDECEB;
+  color: #992C2A;
+}
+
+
+.acciones-tabla {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.acciones-tabla button {
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accion-ver,
+.accion-editar {
+  color: var(--ug-secondary);
+}
+
+.accion-ver:hover,
+.accion-editar:hover {
+  background: #EAF2FC;
+}
+
+.acciones-tabla .accion-eliminar {
+  color: #B42318;
+}
+
+.accion-eliminar:hover {
+  background: #FDECEB;
+}
+
+
+.dialogo-inscripcion {
+  width: min(720px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ug-border);
+  border-radius: 15px;
+  background: #FFFFFF;
+  color: var(--ug-text);
+  box-shadow: 0 20px 60px rgba(11, 59, 130, 0.22);
+  overflow-y: auto;
+  font: inherit;
+}
+
+.dialogo-inscripcion::backdrop {
+  background: rgba(15, 35, 65, 0.55);
+}
+
+.dialogo-contenido {
+  padding: 28px;
+}
+
+.dialogo-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dialogo-encabezado h2 {
+  margin: 8px 0 0;
+  color: var(--ug-primary);
+  font-size: 23px;
+}
+
+.dialogo-descripcion {
+  margin: 10px 0 25px;
+  color: #64748B;
+  font-size: 13px;
+}
+
+.btn-cerrar {
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.btn-cerrar:hover {
+  color: var(--ug-primary);
+}
+
+
+.campos-formulario {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #CCD8E5;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: var(--ug-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.campos-formulario:disabled input,
+.campos-formulario:disabled select {
+  background: #F5F8FC;
+  color: #475569;
+  opacity: 1;
+}
+
+.terminos {
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+.terminos label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.terminos input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ug-secondary);
+}
+
+.campo-error {
+  display: block;
+  color: #B42318;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dialogo-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.alerta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 17px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.alerta button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.alerta-exito {
+  background: #E7F7EF;
+  color: #166342;
+  border: 1px solid #A9E6C6;
+}
+
+.alerta-error {
+  background: #FDECEB;
+  color: #992C2A;
+  border: 1px solid #F5B9B6;
+}
+
+.mensaje-tabla {
+  padding: 26px;
+  text-align: center;
+  color: #64748B;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .pagina-inscripciones {
+    padding: 18px 12px;
+  }
+
+  .encabezado-seccion,
+  .titulo-listado,
+  .barra-herramientas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .encabezado-texto h1 {
+    font-size: 25px;
+  }
+
+  .tarjeta-listado {
+    padding: 18px;
+  }
+
+  .campo-busqueda {
+    max-width: none;
+  }
+
+  .contador {
+    white-space: normal;
+  }
+
+  .dialogo-contenido {
+    padding: 20px;
+  }
+
+  .formulario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dialogo-acciones {
+    flex-direction: column-reverse;
+  }
+
+  .dialogo-acciones button,
+  .btn-nueva {
+    width: 100%;
+  }
+}

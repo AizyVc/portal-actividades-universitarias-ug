@@ -1,0 +1,451 @@
+
+<div class="pagina-inscripciones">
+
+  <div class="contenido-inscripciones">
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado-seccion">
+      <div class="encabezado-texto">
+        <span class="etiqueta-superior">
+          PORTAL DE ACTIVIDADES UNIVERSITARIAS UG
+        </span>
+
+        <h1>Inscripciones</h1>
+
+        <p>
+          Gestiona las inscripciones de estudiantes a las actividades culturales, deportivas y de bienestar.
+        </p>
+      </div>
+
+      <button
+        mat-flat-button
+        type="button"
+        class="btn btn-primario btn-nueva"
+        (click)="abrirNuevo()">
+        + Nueva inscripción
+      </button>
+    </header>
+
+    <div
+      *ngIf="mensaje()"
+      class="alerta alerta-exito"
+      role="status">
+
+      <span>{{ mensaje() }}</span>
+
+      <button
+        type="button"
+        (click)="mensaje.set('')"
+        aria-label="Cerrar mensaje">
+        ×
+      </button>
+    </div>
+
+    <div
+      *ngIf="error()"
+      class="alerta alerta-error"
+      role="alert">
+
+      <span>{{ error() }}</span>
+
+      <button
+        type="button"
+        (click)="error.set('')"
+        aria-label="Cerrar error">
+        ×
+      </button>
+    </div>
+
+    <!-- CONTENEDOR DE INSCRIPCIONES -->
+    <section class="tarjeta-listado">
+
+      <div class="titulo-listado">
+        <div>
+          <h2>Inscripciones registradas</h2>
+          <p>
+            Consulta y administra los registros existentes.
+          </p>
+        </div>
+
+        <span class="total-registros">
+          {{ servicio.inscripciones().length }} inscripciones
+        </span>
+      </div>
+
+      <!-- BARRA DE BÚSQUEDA -->
+      <div class="barra-herramientas">
+
+        <div class="campo-busqueda">
+          <label for="buscar-inscripcion" class="sr-only">
+            Buscar inscripción
+          </label>
+
+          <input
+            id="buscar-inscripcion"
+            type="search"
+            placeholder="Buscar estudiante, actividad o estado..."
+            [value]="busqueda()"
+            (input)="buscar($event)"
+          />
+        </div>
+
+        <span class="contador">
+          Mostrando {{ inscripcionesFiltradas().length }}
+          inscripciones
+        </span>
+
+      </div>
+      <div
+        *ngIf="cargando()"
+        class="mensaje-tabla"
+        role="status">
+        Cargando inscripciones...
+      </div>
+
+      <div
+        class="tabla-contenedor"
+        *ngIf="!cargando()">
+
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Estudiante</th>
+              <th scope="col">Actividad</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let item of inscripcionesFiltradas()">
+              <td>
+                <div class="datos-estudiante">
+                  <strong>{{ item.estudiante }}</strong>
+                  <span>{{ item.correo }}</span>
+                </div>
+              </td>
+
+              <td>
+                {{ item.actividadNombre }}
+              </td>
+
+              <td>
+                {{ item.fechaInscripcion }}
+              </td>
+
+              <td>
+                <span
+                  class="estado"
+                  [ngClass]="{
+                    'estado-confirmada':
+                      item.estado === 'Confirmada',
+                    'estado-pendiente':
+                      item.estado === 'Pendiente',
+                    'estado-cancelada':
+                      item.estado === 'Cancelada'
+                  }">
+
+                  {{ item.estado }}
+
+                </span>
+              </td>
+
+              <td>
+                <div class="acciones-tabla">
+
+                  <button
+                    type="button"
+                    class="accion-ver"
+                    (click)="ver(item)"
+                    [attr.aria-label]="
+                      'Ver inscripción de ' + item.estudiante
+                    ">
+                    Ver
+                  </button>
+
+                  <button
+                    type="button"
+                    class="accion-editar"
+                    (click)="editar(item)"
+                    [attr.aria-label]="
+                      'Editar inscripción de ' + item.estudiante
+                    ">
+                    Editar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="accion-eliminar"
+                    (click)="eliminar(item)"
+                    [attr.aria-label]="
+                      'Eliminar inscripción de ' + item.estudiante
+                    ">
+                    Eliminar
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+            <tr
+              *ngIf="inscripcionesFiltradas().length === 0">
+
+              <td colspan="5" class="mensaje-tabla">
+                No se encontraron inscripciones.
+              </td>
+
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </div>
+
+  <dialog
+    #formDialog
+    class="dialogo-inscripcion"
+    aria-labelledby="titulo-dialogo"
+    (close)="alCerrarFormulario()">
+
+    <div class="dialogo-contenido">
+      <div class="dialogo-encabezado">
+
+        <div>
+          <span class="etiqueta-superior">
+            GESTIÓN DE INSCRIPCIONES
+          </span>
+
+          <h2 id="titulo-dialogo">
+            {{
+              modoVista()
+                ? 'Detalle de inscripción'
+                : idEdicion() !== null
+                  ? 'Editar inscripción'
+                  : 'Nueva inscripción'
+            }}
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          class="btn-cerrar"
+          (click)="cerrarFormulario()"
+          aria-label="Cerrar ventana">
+          ×
+        </button>
+
+      </div>
+
+      <p class="dialogo-descripcion">
+        {{
+          modoVista()
+            ? 'Consulta la información de esta inscripción.'
+            : 'Completa los datos para gestionar la inscripción.'
+        }}
+      </p>
+
+      <div
+        *ngIf="errorFormulario()"
+        class="alerta alerta-error"
+        role="alert">
+
+        {{ errorFormulario() }}
+
+      </div>
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="guardar()"
+        novalidate>
+
+        <fieldset
+          class="campos-formulario"
+          [disabled]="modoVista()">
+
+          <div class="formulario-grid">
+
+            <div class="campo">
+              <label for="estudiante">
+                Nombre del estudiante *
+              </label>
+
+              <input
+                id="estudiante"
+                type="text"
+                formControlName="estudiante"
+                placeholder="Ej. María López García"
+              />
+
+              <small
+                class="campo-error"
+                *ngIf="
+                  formulario.controls.estudiante.touched &&
+                  formulario.controls.estudiante.invalid
+                ">
+                Ingresa un nombre de al menos 3 caracteres.
+              </small>
+            </div>
+
+            <div class="campo">
+              <label for="correo">
+                Correo institucional *
+              </label>
+
+              <input
+                id="correo"
+                type="email"
+                formControlName="correo"
+                placeholder="estudiante@ug.edu.ec"
+              />
+
+              <small
+                class="campo-error"
+                *ngIf="
+                  formulario.controls.correo.touched &&
+                  formulario.controls.correo.invalid
+                ">
+                Ingresa un correo válido con dominio @ug.edu.ec.
+              </small>
+            </div>
+
+            <div class="campo">
+              <label for="actividad">
+                Actividad universitaria *
+              </label>
+
+              <select
+                id="actividad"
+                formControlName="actividadId">
+
+                <option [ngValue]="0">
+                  Selecciona una actividad
+                </option>
+
+                <option
+                  *ngFor="let actividad of actividades"
+                  [ngValue]="actividad.id">
+
+                  {{ actividad.nombre }}
+
+                </option>
+
+              </select>
+
+              <small
+                class="campo-error"
+                *ngIf="
+                  formulario.controls.actividadId.touched &&
+                  formulario.controls.actividadId.invalid
+                ">
+                Debes seleccionar una actividad.
+              </small>
+            </div>
+
+            <!-- FECHA -->
+            <div class="campo">
+              <label for="fecha">
+                Fecha de inscripción *
+              </label>
+
+              <input
+                id="fecha"
+                type="date"
+                formControlName="fechaInscripcion"
+              />
+
+              <small
+                class="campo-error"
+                *ngIf="
+                  formulario.controls.fechaInscripcion.touched &&
+                  formulario.controls.fechaInscripcion.invalid
+                ">
+                Selecciona una fecha válida.
+              </small>
+            </div>
+
+            <div class="campo">
+              <label for="estado">
+                Estado de la inscripción *
+              </label>
+
+              <select
+                id="estado"
+                formControlName="estado">
+
+                <option value="Pendiente">
+                  Pendiente
+                </option>
+
+                <option value="Confirmada">
+                  Confirmada
+                </option>
+
+                <option value="Cancelada">
+                  Cancelada
+                </option>
+
+              </select>
+            </div>
+
+          </div>
+
+          <div class="terminos">
+
+            <label for="acepta-condiciones">
+
+              <input
+                id="acepta-condiciones"
+                type="checkbox"
+                formControlName="aceptaCondiciones"
+              />
+              Confirmo la aceptación de las condiciones de inscripción
+            </label>
+
+            <small
+              class="campo-error"
+              *ngIf="
+                formulario.controls.aceptaCondiciones.touched &&
+                formulario.controls.aceptaCondiciones.invalid
+              ">
+              Debes aceptar las condiciones de inscripción.
+            </small>
+
+          </div>
+
+        </fieldset>
+
+        <div class="dialogo-acciones">
+
+          <button
+            type="button"
+            class="btn btn-secundario"
+            (click)="cerrarFormulario()">
+
+            {{ modoVista() ? 'Cerrar' : 'Cancelar' }}
+
+          </button>
+
+          <button
+            *ngIf="!modoVista()"
+            mat-flat-button
+            type="submit"
+            class="btn btn-primario">
+
+            {{
+              idEdicion() !== null
+                ? 'Guardar cambios'
+                : 'Guardar inscripción'
+            }}
+
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</div>
