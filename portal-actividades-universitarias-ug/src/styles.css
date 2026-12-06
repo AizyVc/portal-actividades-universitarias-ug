@@ -1,1 +1,43 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --ug-color-primary: #0B3B82;
+  --ug-color-secondary: #1565A9;
+  --ug-color-accent: #2FB5D9;
+
+  /* Fondos */
+  --ug-color-background: #F5F8FC;
+  --ug-color-surface: #FFFFFF;
+  --ug-color-border: #D9E2EC;
+
+  /* Tipografía */
+  --ug-color-text: #1F2D3D;
+  --ug-color-text-muted: #64748B;
+  --ug-font-family: 'Roboto', Arial, sans-serif;
+
+  /* Estados */
+  --ug-color-success: #166342;
+  --ug-color-warning: #795000;
+  --ug-color-danger: #B42318;
+
+  --ug-bg-success: #E7F7EF;
+  --ug-bg-warning: #FFF5DA;
+  --ug-bg-danger: #FDECEB;
+
+  /* Bordes y sombra */
+  --ug-radius-sm: 8px;
+  --ug-radius-md: 10px;
+  --ug-radius-lg: 14px;
+  --ug-shadow: 0 3px 14px rgba(11, 59, 130, 0.05);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ug-font-family);
+  background-color: var(--ug-color-background);
+  color: var(--ug-color-text);
+}
