@@ -1,37 +1,21 @@
-<<<<<<< HEAD
-
-{
-  "categorias": [
-    {
-      "id": 1,
-=======
 {
   "categorias": [
     {
       "id": "1",
->>>>>>> origin/feature/gestion-organizadores
       "nombre": "Cultura",
       "descripcion": "Talleres, exposiciones y conciertos universitarios.",
       "icono": "theater_comedy",
       "activa": true
     },
     {
-<<<<<<< HEAD
-      "id": 2,
-=======
       "id": "2",
->>>>>>> origin/feature/gestion-organizadores
       "nombre": "Deporte",
       "descripcion": "Torneos, entrenamientos y competencias universitarias.",
       "icono": "sports_soccer",
       "activa": true
     },
     {
-<<<<<<< HEAD
-      "id": 3,
-=======
       "id": "3",
->>>>>>> origin/feature/gestion-organizadores
       "nombre": "Bienestar",
       "descripcion": "Clases de yoga, meditación y actividades de autocuidado.",
       "icono": "self_improvement",
@@ -79,10 +63,6 @@
       "estado": "Cancelada",
       "aceptaCondiciones": true
     }
-<<<<<<< HEAD
-  ]
-}
-=======
   ],
   "organizadores": [
     {
@@ -97,4 +77,3 @@
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }
->>>>>>> origin/feature/gestion-organizadores
