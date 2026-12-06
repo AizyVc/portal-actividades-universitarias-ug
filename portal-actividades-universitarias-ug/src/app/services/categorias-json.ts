@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { map, type Observable } from 'rxjs';
-import type { Categoria } from '../models/categoria';
+import type { Categoria } from '../models/Categoria';
 
 @Injectable({ providedIn: 'root' })
 export class CategoriasService {

@@ -1,1 +1,93 @@
-<p>crud-categorias works!</p>
+<div class="pagina-categorias">
+  <div class="contenido-categorias">
+    <header class="encabezado-seccion">
+      <div>
+        <span class="etiqueta-superior">PORTAL DE ACTIVIDADES UNIVERSITARIAS UG</span>
+        <h1>Categorías</h1>
+        <p>Organiza las categorías que se asignan a las actividades.</p>
+      </div>
+
+      <button type="button" class="ug-btn ug-btn-primary">
+        + Nueva categoría
+      </button>
+    </header>
+
+    @if (error()) {
+      <p class="ug-status ug-status-danger" role="alert">{{ error() }}</p>
+    }
+
+    <section class="ug-card tarjeta-listado">
+      <div class="titulo-listado">
+        <div>
+            <h2>Categorías registradas</h2>
+            <p>Consulta y administra los registros existentes.</p>
+        </div>
+
+        <span class="total-registros">
+            {{ categorias()?.length ?? 0 }} categorías
+        </span>
+      </div>
+
+      <div class="barra-herramientas">
+        <input
+          #busq
+          class="ug-input"
+          type="search"
+          aria-label="Buscar categoría por nombre"
+          placeholder="Buscar categoría por nombre..."
+          (input)="search(busq)"
+        />
+        <span class="contador">Mostrando {{ categoriasFiltradas().length }} categorias</span>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table class="ug-table">
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Ícono</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (categoria of categoriasFiltradas(); track categoria.id) {
+              <tr>
+                <td><strong>{{ categoria.nombre }}</strong></td>
+                <td>{{ categoria.descripcion }}</td>
+                <td>
+                  <mat-icon fontSet="material-symbols-outlined">
+                    {{ categoria.icono }}
+                  </mat-icon>
+                </td>
+                <td>
+                  <span
+                    class="ug-status"
+                    [class.ug-status-success]="categoria.activa"
+                    [class.ug-status-warning]="!categoria.activa">
+                    {{ categoria.activa ? 'Activa' : 'Inactiva' }}
+                  </span>
+                </td>
+                <td>
+                  <div class="acciones-tabla">
+                    <button type="button" class="ug-btn ug-btn-secondary">Ver</button>
+                    <button type="button" class="ug-btn ug-btn-secondary">Editar</button>
+                    <button type="button" class="ug-btn ug-btn-danger">Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              @if (categorias() !== null) {
+                <tr>
+                  <td colspan="5">No se encontraron categorías.</td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
