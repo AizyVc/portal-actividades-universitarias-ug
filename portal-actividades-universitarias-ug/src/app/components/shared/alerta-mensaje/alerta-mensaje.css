@@ -1,0 +1,40 @@
+.alerta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--ug-radius-md, 10px);
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.alerta-exito {
+  background-color: var(--ug-bg-success, #E7F7EF);
+  color: var(--ug-color-success, #166342);
+  border-color: #A9E6C6;
+}
+
+.alerta-error {
+  background-color: var(--ug-bg-danger, #FDECEB);
+  color: var(--ug-color-danger, #B42318);
+  border-color: #F5B9B6;
+}
+
+.alerta-info {
+  background-color: #EAF2FC;
+  color: var(--ug-color-primary, #0B3B82);
+  border-color: #BDD7F5;
+}
+
+.btn-cerrar {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}

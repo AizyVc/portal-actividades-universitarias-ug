@@ -1,0 +1,8 @@
+<div class="alerta" [class]="'alerta-' + tipo()" role="alert">
+  <span>{{ mensaje() }}</span>
+  @if (cerrable()) {
+    <button type="button" class="btn-cerrar" (click)="cerrar.emit()" aria-label="Cerrar alerta">
+      ×
+    </button>
+  }
+</div>

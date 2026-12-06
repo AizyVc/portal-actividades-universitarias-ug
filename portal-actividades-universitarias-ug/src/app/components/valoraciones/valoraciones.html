@@ -1,0 +1,184 @@
+<section class="valoraciones-container">
+  <div class="encabezado-seccion">
+    <h2>Gestión de Valoraciones</h2>
+
+    @if (!mostrarFormulario()) {
+      <button type="button" class="btn-nuevo" (click)="abrirNuevoRegistro()">
+        + Nueva valoración
+      </button>
+    }
+  </div>
+
+  <!-- USO 1 de alerta-mensaje: feedback de acciones CRUD y validaciones -->
+  @if (feedbackUI(); as msg) {
+    <app-alerta-mensaje
+      [tipo]="msg.tipo"
+      [mensaje]="msg.texto"
+      (cerrar)="feedbackUI.set(null)">
+    </app-alerta-mensaje>
+  }
+
+  <!-- Formulario Crear / Editar (se abre mediante botón o al editar) -->
+  @if (mostrarFormulario()) {
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="formulario-card">
+      <h3>{{ idEditando() !== null ? 'Editar valoración' : 'Nueva valoración' }}</h3>
+
+      <div class="grid-campos">
+        <div class="campo">
+          <label for="actividad">Actividad *</label>
+          <select id="actividad" formControlName="actividad">
+            <option value="">Selecciona una actividad</option>
+            @for (act of actividadesDisponibles; track act) {
+              <option [value]="act">{{ act }}</option>
+            }
+          </select>
+          @if (campoInvalido('actividad')) {
+            <small class="error-texto">Debes seleccionar una actividad.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="estudiante">Estudiante *</label>
+          <input
+            id="estudiante"
+            type="text"
+            formControlName="estudiante"
+            placeholder="Ej. María López"
+          />
+          @if (campoInvalido('estudiante')) {
+            <small class="error-texto">Ingresa el nombre del estudiante (mínimo 3 caracteres).</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="calificacion">Calificación (1 a 5) *</label>
+          <select id="calificacion" formControlName="calificacion">
+            <option [value]="5">5 - Excelente</option>
+            <option [value]="4">4 - Muy buena</option>
+            <option [value]="3">3 - Buena</option>
+            <option [value]="2">2 - Regular</option>
+            <option [value]="1">1 - Deficiente</option>
+          </select>
+          @if (campoInvalido('calificacion')) {
+            <small class="error-texto">Selecciona una calificación válida.</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha *</label>
+          <input id="fecha" type="date" formControlName="fecha" />
+          @if (campoInvalido('fecha')) {
+            <small class="error-texto">La fecha es obligatoria.</small>
+          }
+        </div>
+
+        <div class="campo campo-completo">
+          <label for="comentario">Comentario *</label>
+          <textarea
+            id="comentario"
+            rows="3"
+            formControlName="comentario"
+            placeholder="Escribe tu opinión sobre la actividad..."
+          ></textarea>
+          @if (campoInvalido('comentario')) {
+            <small class="error-texto">El comentario debe tener entre 5 y 300 caracteres.</small>
+          }
+        </div>
+
+        <div class="campo campo-checkbox">
+          <label>
+            <input type="checkbox" formControlName="destacada" />
+            Marcar como valoración destacada
+          </label>
+        </div>
+      </div>
+
+      <div class="acciones-form">
+        <button type="submit">
+          {{ idEditando() !== null ? 'Actualizar valoración' : 'Guardar valoración' }}
+        </button>
+        <button type="button" (click)="cancelarFormulario()">Cancelar</button>
+      </div>
+    </form>
+  }
+
+  <!-- Búsqueda y Filtros -->
+  <div class="barra-busqueda">
+    <input
+      type="text"
+      placeholder="Buscar por actividad, estudiante o comentario..."
+      [value]="filtroTexto()"
+      (input)="filtroTexto.set($any($event.target).value)"
+    />
+
+    <select
+      [value]="filtroEstrellas()"
+      (change)="filtroEstrellas.set($any($event.target).value)"
+    >
+      <option value="todas">Todas las calificaciones</option>
+      <option value="5">5 estrellas</option>
+      <option value="4">4 estrellas</option>
+      <option value="3">3 estrellas</option>
+      <option value="2">2 estrellas</option>
+      <option value="1">1 estrella</option>
+    </select>
+  </div>
+
+  <!-- USO 2 de alerta-mensaje: errores del servicio o búsqueda sin coincidencias -->
+  @if (errorServicio(); as err) {
+    <app-alerta-mensaje
+      tipo="error"
+      [mensaje]="err"
+      [cerrable]="false">
+    </app-alerta-mensaje>
+  }
+
+  @if (!cargando() && (filtroTexto().trim() || filtroEstrellas() !== 'todas') && valoracionesFiltradas().length === 0) {
+    <app-alerta-mensaje
+      tipo="info"
+      mensaje="No se encontraron valoraciones con los filtros aplicados."
+      [cerrable]="false">
+    </app-alerta-mensaje>
+  }
+
+  <!-- Tabla de Registros -->
+  @if (cargando()) {
+    <p>Cargando valoraciones...</p>
+  } @else {
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Actividad</th>
+            <th>Estudiante</th>
+            <th>Calificación</th>
+            <th>Fecha</th>
+            <th>Comentario</th>
+            <th>Destacada</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of valoracionesFiltradas(); track item.id) {
+            <tr>
+              <td>{{ item.actividad }}</td>
+              <td>{{ item.estudiante }}</td>
+              <td>{{ item.calificacion }} / 5</td>
+              <td>{{ item.fecha }}</td>
+              <td>{{ item.comentario }}</td>
+              <td>{{ item.destacada ? 'Sí' : 'No' }}</td>
+              <td class="acciones-fila">
+                <button type="button" (click)="editar(item)">Editar</button>
+                <button type="button" (click)="eliminar(item)">Eliminar</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7">No hay valoraciones registradas.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
