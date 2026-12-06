@@ -251,7 +251,7 @@
     padding: 1.75rem;
 }
 
-@media (max-width: 1165px) {
+@media (max-width: 1130px) {
     /* Ocultar navegación de escritorio */
     .desktop-nav {
         display: none;
@@ -263,9 +263,6 @@
         flex-shrink: 0;
     }
 
-    .ug-main {
-        padding: 1rem;
-    }
 }
 
 @media (max-width: 425px) {

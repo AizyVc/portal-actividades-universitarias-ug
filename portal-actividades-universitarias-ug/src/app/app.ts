@@ -25,7 +25,7 @@ export class App {
   // Cerrar menú cuando la pantalla se comience a ampliar
   @HostListener('window:resize')
   protected menuResize(): void {
-    if (window.innerWidth > 1165) {
+    if (window.innerWidth > 1130) {
       this.closeMenu();
     }
   }
