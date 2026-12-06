@@ -1,25 +1,33 @@
 {
   "categorias": [
     {
-      "id": 1,
       "nombre": "Cultura",
       "descripcion": "Talleres, exposiciones y conciertos universitarios.",
       "icono": "theater_comedy",
-      "activa": true
+      "activa": true,
+      "id": "1"
     },
     {
-      "id": 2,
+      "id": "2",
       "nombre": "Deporte",
       "descripcion": "Torneos, entrenamientos y competencias universitarias.",
       "icono": "sports_soccer",
       "activa": true
     },
     {
-      "id": 3,
+      "id": "3",
       "nombre": "Bienestar",
       "descripcion": "Clases de yoga, meditación y actividades de autocuidado.",
       "icono": "self_improvement",
       "activa": true
+    },
+    {
+      "nombre": "Musica",
+      "descripcion": "Clases de piano, guitarra y flauta",
+      "icono": "music_note",
+      "activa": false,
+      "id": "p-drk2YjSyQ"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
