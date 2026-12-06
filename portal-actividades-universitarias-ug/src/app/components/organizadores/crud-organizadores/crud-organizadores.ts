@@ -30,7 +30,7 @@ export class CrudOrganizadores {
     readonly formError = signal('');
     readonly saving = signal(false);
 
-    editingId: number | null = null;
+    editingId: string | null = null;
 
     readonly cargos = [
         { value: 'Coordinador', label: 'Coordinador' },

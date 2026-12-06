@@ -1,5 +1,5 @@
 export interface Organizadores {
-    id: number;
+    id: string | null;
     nombreCompleto: string;
     correoElectronico: string;
     telefono: string;

@@ -21,7 +21,7 @@ export class OrganizadoresService {
     //--------------------------------
     // Obtener organizador por el id
     //--------------------------------
-    getOrganizadoresById(id: number): Observable<Organizadores> {
+    getOrganizadoresById(id: string): Observable<Organizadores> {
         return this.http.get<Organizadores>(`${this.organizadoresUrl}/${id}`).pipe(
             catchError(error => this.manejarError(error))
         );
@@ -102,7 +102,7 @@ export class OrganizadoresService {
     //--------------------------------
     // Eliminar organizador
     //--------------------------------
-    deleteOrganizador(id: number): Observable<void> {
+    deleteOrganizador(id: string): Observable<void> {
         return this.http.delete<void>(`${this.organizadoresUrl}/${id}`).pipe(
             catchError(error => this.manejarError(error))
         );

@@ -64,5 +64,16 @@
       "estado": "Cancelada",
       "aceptaCondiciones": true
     }
+  ],
+  "organizadores": [
+    {
+      "id": "1",
+      "nombreCompleto": "Juan Pérez",
+      "correoElectronico": "juan@gmail.com",
+      "telefono": "0991234567",
+      "cargo": "Coordinador",
+      "fechaIngreso": "2026-01-15",
+      "activo": true
+    }
   ]
 }
