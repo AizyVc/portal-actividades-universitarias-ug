@@ -13,10 +13,10 @@ import { AlertaMensaje } from '../../shared/alerta-mensaje/alerta-mensaje';
 @Component({
   selector: 'app-actividades-crud',
   imports: [MatDialogModule, ReactiveFormsModule, AlertaMensaje],
-  templateUrl: './actividades-crud.html',
-  styleUrl: './actividades-crud.css',
+  templateUrl: './crud-actividades.html',
+  styleUrl: './crud-actividades.css',
 })
-export class ActividadesCrud {
+export class CrudActividades {
   private readonly actividadesService = inject(ActividadesService);
   private readonly categoriasService = inject(CategoriasService);
   private readonly organizadoresService = inject(OrganizadoresService);

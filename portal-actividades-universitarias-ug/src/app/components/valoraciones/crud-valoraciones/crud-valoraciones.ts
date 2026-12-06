@@ -1,19 +1,19 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ValoracionService } from '../../services/valoracion.service';
-import { ConfirmacionService } from '../../services/confirmacion';
-import { NuevaValoracion, Valoracion } from '../../models/valoracion.model';
-import { AlertaMensaje } from '../shared/alerta-mensaje/alerta-mensaje';
+import { ValoracionService } from '../../../services/valoracion.service';
+import { ConfirmacionService } from '../../../services/confirmacion';
+import { NuevaValoracion, Valoracion } from '../../../models/valoracion.model';
+import { AlertaMensaje } from '../../shared/alerta-mensaje/alerta-mensaje';
 
 @Component({
   selector: 'app-valoraciones',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, AlertaMensaje],
-  templateUrl: './valoraciones.html',
-  styleUrl: './valoraciones.css',
+  templateUrl: './crud-valoraciones.html',
+  styleUrl: './crud-valoraciones.css',
 })
-export class Valoraciones implements OnInit {
+export class CrudValoraciones implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly valoracionService = inject(ValoracionService);
   private readonly confirmacionService = inject(ConfirmacionService);

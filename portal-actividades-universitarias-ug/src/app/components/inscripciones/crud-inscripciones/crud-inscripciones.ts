@@ -2,22 +2,22 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild, computed, inject, signal} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import type { EstadoInscripcion, Inscripcion } from '../../models/inscripcion';
-import { InscripcionesService } from '../../services/inscripciones';
-import { ConfirmacionService } from '../../services/confirmacion';
+import type { EstadoInscripcion, Inscripcion } from '../../../models/inscripcion';
+import { InscripcionesService } from '../../../services/inscripciones';
+import { ConfirmacionService } from '../../../services/confirmacion';
 import { firstValueFrom } from 'rxjs';
-import { AlertaMensaje } from '../shared/alerta-mensaje/alerta-mensaje';
-import type { Actividad } from '../../models/actividad';
-import { ActividadesService } from '../../services/actividades-json';
+import { AlertaMensaje } from '../../shared/alerta-mensaje/alerta-mensaje';
+import type { Actividad } from '../../../models/actividad';
+import { ActividadesService } from '../../../services/actividades-json';
 
 @Component({
-  selector: 'app-inscripciones',
+  selector: 'app-crud-inscripciones',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MatButtonModule, AlertaMensaje],
-  templateUrl: './inscripciones.html',
-  styleUrl: './inscripciones.css'
+  templateUrl: './crud-inscripciones.html',
+  styleUrl: './crud-inscripciones.css'
 })
-export class Inscripciones implements OnInit {
+export class CrudInscripciones implements OnInit {
 
   @ViewChild('formDialog')
   private formDialog!: ElementRef<HTMLDialogElement>;
