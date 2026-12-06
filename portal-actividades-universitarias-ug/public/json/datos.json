@@ -133,7 +133,8 @@
       "lugar": "Cancha universitaria",
       "cupos": 60,
       "activo": true,
-      "id": "1"
+      "id": "1",
+      "imagen": "https://images.pexels.com/photos/14030575/pexels-photo-14030575.jpeg?w=800"
     },
     {
       "id": "2",
@@ -145,7 +146,8 @@
       "hora": "14:00",
       "lugar": "Auditorio universitario",
       "cupos": 25,
-      "activo": true
+      "activo": true,
+      "imagen": "https://images.pexels.com/photos/6896179/pexels-photo-6896179.jpeg?w=800"
     },
     {
       "id": "3",
@@ -157,7 +159,8 @@
       "hora": "09:00",
       "lugar": "Área de bienestar universitario",
       "cupos": 20,
-      "activo": true
+      "activo": true,
+      "imagen": "https://images.pexels.com/photos/6339347/pexels-photo-6339347.jpeg?w=800"
     },
     {
       "id": "4",
@@ -169,7 +172,8 @@
       "hora": "17:00",
       "lugar": "Auditorio universitario",
       "cupos": 150,
-      "activo": true
+      "activo": true,
+      "imagen": "https://images.pexels.com/photos/7803636/pexels-photo-7803636.jpeg?w=800"
     },
     {
       "id": "5",
@@ -181,7 +185,8 @@
       "hora": "11:00",
       "lugar": "Aula de arte",
       "cupos": 25,
-      "activo": false
+      "activo": false,
+      "imagen": "https://images.pexels.com/photos/6146655/pexels-photo-6146655.jpeg?w=800"
     },
     {
       "id": "6",
@@ -193,7 +198,8 @@
       "hora": "10:00",
       "lugar": "Cancha universitaria",
       "cupos": 48,
-      "activo": true
+      "activo": true,
+      "imagen": "https://images.pexels.com/photos/6203559/pexels-photo-6203559.jpeg?w=800"
     }
   ]
 }
