@@ -6,10 +6,6 @@
       <button type="button" class="btn-nuevo" (click)="abrirNuevoRegistro()">
         + Nueva valoración
       </button>
-    } @else {
-      <button type="button" class="btn-secundario" (click)="limpiarFormulario()">
-        Cerrar formulario
-      </button>
     }
   </div>
 
@@ -101,7 +97,7 @@
         <button type="submit">
           {{ idEditando() !== null ? 'Actualizar valoración' : 'Guardar valoración' }}
         </button>
-        <button type="button" (click)="limpiarFormulario()">Cancelar</button>
+        <button type="button" (click)="cancelarFormulario()">Cancelar</button>
       </div>
     </form>
   }

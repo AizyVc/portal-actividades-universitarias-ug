@@ -99,6 +99,26 @@ export class Valoraciones implements OnInit {
     this.mostrarFormulario.set(true);
   }
 
+  cancelarFormulario(): void {
+    this.feedbackUI.set(null);
+
+    const esEdicion = this.idEditando() !== null;
+    if (!esEdicion && !this.form.dirty) {
+      this.limpiarFormulario();
+      return;
+    }
+
+    const titulo = esEdicion ? 'Cancelar edición' : 'Cancelar registro';
+    const mensaje = esEdicion
+      ? '¿Deseas descartar los cambios realizados en esta valoración?'
+      : '¿Deseas cerrar el formulario y descartar los datos ingresados?';
+
+    this.confirmacionService.confirmar(titulo, mensaje).subscribe((confirmado) => {
+      if (!confirmado) return;
+      this.limpiarFormulario();
+    });
+  }
+
   guardar(): void {
     this.feedbackUI.set(null);
 

@@ -2,7 +2,7 @@
   "valoraciones": [
     {
       "actividad": "Taller de Danza Folclórica",
-      "estudiante": "Carlos Vera",
+      "estudiante": "Carlos Andrade",
       "calificacion": 4,
       "fecha": "2026-11-22",
       "comentario": "Muy dinámico, solo faltó un poco más de ventilación en el aula.",
@@ -35,6 +35,15 @@
       "comentario": "Regular la actividad.  ",
       "destacada": true,
       "id": "0BUlZ5a_j4w"
+    },
+    {
+      "actividad": "Clase de Yoga y Bienestar",
+      "estudiante": "Julio Iglesias",
+      "calificacion": 3,
+      "fecha": "2026-11-11",
+      "comentario": "El mejor de todos los tiempos.",
+      "destacada": true,
+      "id": "Ij-W6F54y9o"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
