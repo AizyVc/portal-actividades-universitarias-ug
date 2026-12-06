@@ -27,8 +27,8 @@
       "id": "1",
       "estudiante": "María López García",
       "correo": "maria.lopez@ug.edu.ec",
-      "actividadId": 1,
-      "actividadNombre": "Torneo de Fútbol",
+      "actividadId": "3",
+      "actividadNombre": "Clase de Yoga",
       "fechaInscripcion": "2026-12-01",
       "estado": "Confirmada",
       "aceptaCondiciones": true
@@ -37,7 +37,7 @@
       "id": "2",
       "estudiante": "José Ramírez Torres",
       "correo": "jose.ramirez@ug.edu.ec",
-      "actividadId": 2,
+      "actividadId": "2",
       "actividadNombre": "Taller de Teatro",
       "fechaInscripcion": "2026-12-02",
       "estado": "Pendiente",
@@ -47,7 +47,7 @@
       "id": "3",
       "estudiante": "Ana Valverde Ruiz",
       "correo": "ana.valverde@ug.edu.ec",
-      "actividadId": 3,
+      "actividadId": "3",
       "actividadNombre": "Clase de Yoga",
       "fechaInscripcion": "2026-12-03",
       "estado": "Confirmada",
@@ -57,7 +57,7 @@
       "id": "4",
       "estudiante": "Daniel Suárez Mena",
       "correo": "daniel.suarez@ug.edu.ec",
-      "actividadId": 4,
+      "actividadId": "4",
       "actividadNombre": "Concierto Universitario",
       "fechaInscripcion": "2026-12-04",
       "estado": "Cancelada",
@@ -79,7 +79,7 @@
     {
       "actividad": "Taller de Danza Folclórica",
       "estudiante": "Carlos Andrade",
-      "calificacion": 4,
+      "calificacion": 5,
       "fecha": "2026-11-22",
       "comentario": "Muy dinámico, solo faltó un poco más de ventilación en el aula.",
       "destacada": true,
@@ -121,5 +121,80 @@
       "destacada": true,
       "id": "Ij-W6F54y9o"
     }
-  ]
+  ],
+  "actividades": [
+    {
+      "nombre": "Torneo de Fútbol",
+      "descripcion": "Competencia deportiva entre facultades.",
+      "categoriaId": "2",
+      "organizadorId": "1",
+      "fecha": "2026-12-15",
+      "hora": "10:00",
+      "lugar": "Cancha universitaria",
+      "cupos": 60,
+      "activo": true,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "nombre": "Taller de Teatro",
+      "descripcion": "Taller de expresión corporal y actuación.",
+      "categoriaId": "1",
+      "organizadorId": "1",
+      "fecha": "2026-12-16",
+      "hora": "14:00",
+      "lugar": "Auditorio universitario",
+      "cupos": 25,
+      "activo": true
+    },
+    {
+      "id": "3",
+      "nombre": "Clase de Yoga",
+      "descripcion": "Sesión de ejercicios de respiración y relajación.",
+      "categoriaId": "3",
+      "organizadorId": "1",
+      "fecha": "2026-12-18",
+      "hora": "09:00",
+      "lugar": "Área de bienestar universitario",
+      "cupos": 20,
+      "activo": true
+    },
+    {
+      "id": "4",
+      "nombre": "Concierto Universitario",
+      "descripcion": "Presentación musical de estudiantes.",
+      "categoriaId": "1",
+      "organizadorId": "1",
+      "fecha": "2026-12-20",
+      "hora": "17:00",
+      "lugar": "Auditorio universitario",
+      "cupos": 150,
+      "activo": true
+    },
+    {
+      "id": "5",
+      "nombre": "Taller de Pintura",
+      "descripcion": "Introducción a técnicas básicas de pintura.",
+      "categoriaId": "1",
+      "organizadorId": "1",
+      "fecha": "2026-12-21",
+      "hora": "11:00",
+      "lugar": "Aula de arte",
+      "cupos": 25,
+      "activo": false
+    },
+    {
+      "id": "6",
+      "nombre": "Torneo de Voleibol",
+      "descripcion": "Encuentro deportivo entre estudiantes.",
+      "categoriaId": "2",
+      "organizadorId": "1",
+      "fecha": "2026-12-22",
+      "hora": "10:00",
+      "lugar": "Cancha universitaria",
+      "cupos": 48,
+      "activo": true
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

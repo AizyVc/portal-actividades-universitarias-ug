@@ -6,15 +6,14 @@ import type { EstadoInscripcion, Inscripcion } from '../../models/inscripcion';
 import { InscripcionesService } from '../../services/inscripciones';
 import { ConfirmacionService } from '../../services/confirmacion';
 import { firstValueFrom } from 'rxjs';
+import { AlertaMensaje } from '../shared/alerta-mensaje/alerta-mensaje';
+import type { Actividad } from '../../models/actividad';
+import { ActividadesService } from '../../services/actividades-json';
 
 @Component({
   selector: 'app-inscripciones',
   standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatButtonModule
-  ],
+  imports: [CommonModule, ReactiveFormsModule, MatButtonModule, AlertaMensaje],
   templateUrl: './inscripciones.html',
   styleUrl: './inscripciones.css'
 })
@@ -27,12 +26,8 @@ export class Inscripciones implements OnInit {
 
   readonly servicio = inject(InscripcionesService);
   private readonly confirmacion = inject(ConfirmacionService);
-  readonly actividades = [
-    { id: 1, nombre: 'Torneo de Fútbol' },
-    { id: 2, nombre: 'Taller de Teatro' },
-    { id: 3, nombre: 'Clase de Yoga' },
-    { id: 4, nombre: 'Concierto Universitario' }
-  ];
+  private readonly actividadesService = inject(ActividadesService);
+  readonly actividades = signal<Actividad[]>([]);
 
   // Estados
   readonly busqueda = signal('');
@@ -63,11 +58,8 @@ export class Inscripciones implements OnInit {
     ],
 
     actividadId: [
-      0,
-      [
-        Validators.required,
-        Validators.min(1)
-      ]
+    '',
+    Validators.required
     ],
 
     fechaInscripcion: [
@@ -98,15 +90,22 @@ export class Inscripciones implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
-    this.cargando.set(true);
+  this.cargando.set(true);
 
-    try {
-      await this.servicio.cargar();
-    } catch (e) {
-      this.error.set(this.obtenerError(e));
-    } finally {
-      this.cargando.set(false);
-    }
+  try {
+    await this.servicio.cargar();
+
+    const actividades = await firstValueFrom(
+      this.actividadesService.getActividadesActivas()
+    );
+
+    this.actividades.set(actividades);
+
+  } catch (e) {
+    this.error.set(this.obtenerError(e));
+  } finally {
+    this.cargando.set(false);
+  }
   }
 
   // Buscador
@@ -160,11 +159,11 @@ export class Inscripciones implements OnInit {
 
   const datos = this.formulario.getRawValue();
 
-  const actividad = this.actividades.find(
-    a => a.id === Number(datos.actividadId)
+  const actividad = this.actividades().find(
+    a => a.id === datos.actividadId
   );
 
-  if (!actividad) {
+  if (!actividad || !actividad.id) {
     this.errorFormulario.set(
       'Selecciona una actividad válida.'
     );
@@ -265,7 +264,7 @@ export class Inscripciones implements OnInit {
     this.formulario.reset({
       estudiante: '',
       correo: '',
-      actividadId: 0,
+      actividadId: '',
       fechaInscripcion: this.fechaActual(),
       estado: 'Pendiente',
       aceptaCondiciones: false

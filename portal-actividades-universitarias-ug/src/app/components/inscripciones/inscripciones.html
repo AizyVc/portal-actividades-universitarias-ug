@@ -1,4 +1,3 @@
-
 <div class="pagina-inscripciones">
 
   <div class="contenido-inscripciones">
@@ -26,35 +25,19 @@
       </button>
     </header>
 
-    <div
-      *ngIf="mensaje()"
-      class="alerta alerta-exito"
-      role="status">
+    @if (mensaje()) {
+      <app-alerta-mensaje tipo="exito"
+      [mensaje]="mensaje()"
+      (cerrar)="mensaje.set('')"
+      />
+    }
 
-      <span>{{ mensaje() }}</span>
-
-      <button
-        type="button"
-        (click)="mensaje.set('')"
-        aria-label="Cerrar mensaje">
-        ×
-      </button>
-    </div>
-
-    <div
-      *ngIf="error()"
-      class="alerta alerta-error"
-      role="alert">
-
-      <span>{{ error() }}</span>
-
-      <button
-        type="button"
-        (click)="error.set('')"
-        aria-label="Cerrar error">
-        ×
-      </button>
-    </div>
+    @if (error()) {
+      <app-alerta-mensaje tipo="error"
+      [mensaje]="error()"
+      (cerrar)="error.set('')"
+      />
+    }
 
     <!-- CONTENEDOR DE INSCRIPCIONES -->
     <section class="tarjeta-listado">
@@ -250,14 +233,13 @@
         }}
       </p>
 
-      <div
-        *ngIf="errorFormulario()"
-        class="alerta alerta-error"
-        role="alert">
-
-        {{ errorFormulario() }}
-
-      </div>
+      @if (errorFormulario()) {
+        <app-alerta-mensaje
+        tipo="error"
+        [mensaje]="errorFormulario()"
+        (cerrar)="errorFormulario.set('')"
+        />
+      }
 
       <form
         [formGroup]="formulario"
@@ -319,22 +301,11 @@
                 Actividad universitaria *
               </label>
 
-              <select
-                id="actividad"
-                formControlName="actividadId">
-
-                <option [ngValue]="0">
-                  Selecciona una actividad
-                </option>
-
-                <option
-                  *ngFor="let actividad of actividades"
-                  [ngValue]="actividad.id">
-
+              <select id="actividad" formControlName="actividadId">
+                <option [ngValue]="''">Selecciona una actividad</option>
+                <option *ngFor="let actividad of actividades()" [ngValue]="actividad.id">
                   {{ actividad.nombre }}
-
                 </option>
-
               </select>
 
               <small

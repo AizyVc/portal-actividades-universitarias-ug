@@ -7,7 +7,7 @@ export interface Inscripcion {
   id: string;
   estudiante: string;
   correo: string;
-  actividadId: number;
+  actividadId: string;
   actividadNombre: string;
   fechaInscripcion: string;
   estado: EstadoInscripcion;
