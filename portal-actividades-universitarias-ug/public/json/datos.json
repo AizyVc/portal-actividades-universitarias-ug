@@ -1,0 +1,160 @@
+{
+  "categorias": [
+    {
+      "nombre": "Cultura",
+      "descripcion": "Talleres, exposiciones y conciertos universitarios.",
+      "icono": "theater_comedy",
+      "activa": true,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "nombre": "Deporte",
+      "descripcion": "Torneos, entrenamientos y competencias universitarias.",
+      "icono": "sports_soccer",
+      "activa": true
+    },
+    {
+      "id": "3",
+      "nombre": "Bienestar",
+      "descripcion": "Clases de yoga, meditación y actividades de autocuidado.",
+      "icono": "self_improvement",
+      "activa": true
+    },
+    {
+      "nombre": "Musica",
+      "descripcion": "Clases de piano, guitarra y flauta",
+      "icono": "music_note",
+      "activa": false,
+      "id": "p-drk2YjSyQ"
+    }
+  ],
+  "organizadores": [
+    {
+      "nombreCompleto": "Juan Pérez",
+      "correoElectronico": "juan@gmail.com",
+      "telefono": "0991234567",
+      "cargo": "Asistente",
+      "fechaIngreso": "2026-01-15",
+      "activo": true,
+      "id": "1"
+    }
+  ],
+  "actividades": [
+    {
+      "id": "1",
+      "nombre": "Torneo de Fútbol",
+      "descripcion": "Competencia deportiva entre facultades.",
+      "categoriaId": "2",
+      "organizadorId": "1",
+      "fecha": "2026-12-15",
+      "hora": "10:00",
+      "lugar": "Cancha universitaria",
+      "cupos": 60,
+      "activo": true
+    },
+    {
+      "id": "2",
+      "nombre": "Taller de Teatro",
+      "descripcion": "Taller de expresión corporal y actuación.",
+      "categoriaId": "1",
+      "organizadorId": "1",
+      "fecha": "2026-12-16",
+      "hora": "14:00",
+      "lugar": "Auditorio universitario",
+      "cupos": 25,
+      "activo": true
+    },
+    {
+      "id": "3",
+      "nombre": "Clase de Yoga",
+      "descripcion": "Sesión de ejercicios de respiración y relajación.",
+      "categoriaId": "3",
+      "organizadorId": "1",
+      "fecha": "2026-12-18",
+      "hora": "09:00",
+      "lugar": "Área de bienestar universitario",
+      "cupos": 20,
+      "activo": true
+    },
+    {
+      "id": "4",
+      "nombre": "Concierto Universitario",
+      "descripcion": "Presentación musical de estudiantes.",
+      "categoriaId": "1",
+      "organizadorId": "1",
+      "fecha": "2026-12-20",
+      "hora": "17:00",
+      "lugar": "Auditorio universitario",
+      "cupos": 150,
+      "activo": true
+    },
+    {
+      "id": "5",
+      "nombre": "Taller de Pintura",
+      "descripcion": "Introducción a técnicas básicas de pintura.",
+      "categoriaId": "1",
+      "organizadorId": "1",
+      "fecha": "2026-12-21",
+      "hora": "11:00",
+      "lugar": "Aula de arte",
+      "cupos": 25,
+      "activo": false
+    },
+    {
+      "id": "6",
+      "nombre": "Torneo de Voleibol",
+      "descripcion": "Encuentro deportivo entre estudiantes.",
+      "categoriaId": "2",
+      "organizadorId": "1",
+      "fecha": "2026-12-22",
+      "hora": "10:00",
+      "lugar": "Cancha universitaria",
+      "cupos": 48,
+      "activo": true
+    }
+  ],
+  "inscripciones": [
+    {
+      "id": "1",
+      "estudiante": "María López García",
+      "correo": "maria.lopez@ug.edu.ec",
+      "actividadId": 1,
+      "actividadNombre": "Torneo de Fútbol",
+      "fechaInscripcion": "2026-12-01",
+      "estado": "Confirmada",
+      "aceptaCondiciones": true
+    },
+    {
+      "id": "2",
+      "estudiante": "José Ramírez Torres",
+      "correo": "jose.ramirez@ug.edu.ec",
+      "actividadId": 2,
+      "actividadNombre": "Taller de Teatro",
+      "fechaInscripcion": "2026-12-02",
+      "estado": "Pendiente",
+      "aceptaCondiciones": true
+    },
+    {
+      "id": "3",
+      "estudiante": "Ana Valverde Ruiz",
+      "correo": "ana.valverde@ug.edu.ec",
+      "actividadId": 3,
+      "actividadNombre": "Clase de Yoga",
+      "fechaInscripcion": "2026-12-03",
+      "estado": "Confirmada",
+      "aceptaCondiciones": true
+    },
+    {
+      "id": "4",
+      "estudiante": "Daniel Suárez Mena",
+      "correo": "daniel.suarez@ug.edu.ec",
+      "actividadId": 4,
+      "actividadNombre": "Concierto Universitario",
+      "fechaInscripcion": "2026-12-04",
+      "estado": "Cancelada",
+      "aceptaCondiciones": true
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

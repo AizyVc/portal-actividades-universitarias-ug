@@ -1,0 +1,20 @@
+
+<h1>Gestión de actividades</h1>
+
+<h2>Actividades</h2>
+
+@for (actividad of actividades(); track actividad.id) {
+    <p>{{ actividad.nombre }}</p>
+}
+
+<h2>Categorías</h2>
+
+@for (categoria of categorias(); track categoria.id) {
+    <p>{{ categoria.nombre }}</p>
+}
+
+<h2>Organizadores</h2>
+
+@for (organizador of organizadores(); track organizador.id) {
+    <p>{{ organizador.nombreCompleto }}</p>
+}
