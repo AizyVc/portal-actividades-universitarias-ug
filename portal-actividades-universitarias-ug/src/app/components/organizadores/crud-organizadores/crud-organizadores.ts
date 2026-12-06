@@ -1,13 +1,16 @@
-import { Component, TemplateRef, ViewChild, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild, computed, inject, signal } from '@angular/core';
+
+import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialog, MatDialogModule, type MatDialogRef } from '@angular/material/dialog';
+
 import type { Organizadores } from '../../../models/Organizadores';
 import { OrganizadoresService } from '../../../services/organizadores';
 import { ConfirmacionService } from '../../../services/confirmacion';
 
 @Component({
     selector: 'app-crud-organizadores',
-    imports: [ MatDialogModule, ReactiveFormsModule],
+    imports: [ DatePipe, MatDialogModule, ReactiveFormsModule],
     templateUrl: './crud-organizadores.html',
     styleUrl: './crud-organizadores.css',
 })
@@ -43,7 +46,10 @@ export class CrudOrganizadores {
         const term = this.searchTerm();
 
         return this.organizadores().filter(
-            o => o.nombreCompleto.toLowerCase().includes(term)
+            o => o.nombreCompleto.toLowerCase().includes(term) ||
+            o.correoElectronico.toLowerCase().includes(term) ||
+            o.telefono.toLowerCase().includes(term) ||
+            o.cargo.toLowerCase().includes(term)
         );
     });
 
@@ -84,7 +90,7 @@ export class CrudOrganizadores {
     }
 
     //--------------------------------
-    // Obtener registro de organizadores
+    // Obtener organizadores
     //--------------------------------
     cargarOrganizadores(): void {
         this.organizadoresService.getOrganizadores().subscribe({
@@ -99,7 +105,7 @@ export class CrudOrganizadores {
     }
 
     //--------------------------------
-    // Buscar organizadores por nombre
+    // Buscar organizadores mediante un criterio
     //--------------------------------
     searchOrganizadores(input: HTMLInputElement): void {
         this.searchTerm.set(input.value.trim().toLowerCase());
@@ -127,7 +133,7 @@ export class CrudOrganizadores {
     }
 
     //--------------------------------
-    // Ventana modal
+    // Abrir ventana modal
     //--------------------------------
     private openOrganizadorModal(): void {
         this.formError.set('');
@@ -147,11 +153,13 @@ export class CrudOrganizadores {
         const { nombreCompleto,
             correoElectronico,
             telefono,
+            cargo
         } = this.formOrganizador.controls;
 
         nombreCompleto.setValue(nombreCompleto.value.trim());
         correoElectronico.setValue(correoElectronico.value.trim());
         telefono.setValue(telefono.value.trim());
+        cargo.setValue(cargo.value.trim());
         this.formError.set('');
 
         // Validar el formulario antes de enviar

@@ -36,14 +36,6 @@ export class OrganizadoresService {
         );
     }
 
-    searchOrganizadores(nombre: string): Observable<Organizadores[]> {
-        const search = nombre.trim().toLowerCase();
-
-        return this.getOrganizadores().pipe(
-            map(organizadores => organizadores.filter(
-                o => o.nombreCompleto.toLowerCase().includes(search)))
-        );
-    }
 
     //--------------------------------
     // Agregar organizador
