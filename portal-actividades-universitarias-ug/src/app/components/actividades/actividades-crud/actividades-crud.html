@@ -1,20 +1,210 @@
+<div class="pagina-actividades">
+  <div class="contenido-actividades">
+    <header class="encabezado-seccion">
+      <div>
+        <h1>Gestionar actividades</h1>
+        <p>Administra las actividades culturales, deportivas y de bienestar de la universidad.</p>
+      </div>
+      <button type="button" class="ug-btn ug-btn-primary" [disabled]="!listo() || deleting()" (click)="openNewActividad()">
+        + Nueva actividad
+      </button>
+    </header>
 
-<h1>Gestión de actividades</h1>
+    @if (error()) {
+      <app-alerta-mensaje tipo="error" [mensaje]="error()" [cerrable]="listo()" (cerrar)="error.set('')" />
+      @if (!listo()) {
+        <button type="button" class="ug-btn ug-btn-secondary reintentar" (click)="cargarDatos()">Reintentar carga</button>
+      }
+    }
+    @if (mensaje()) {
+      <app-alerta-mensaje tipo="exito" [mensaje]="mensaje()" (cerrar)="mensaje.set('')" />
+    }
 
-<h2>Actividades</h2>
+    <section class="ug-card tarjeta-listado">
+      <div class="titulo-listado">
+        <div>
+          <h2>Actividades registradas</h2>
+          <p>Consulta y administra los registros existentes.</p>
+        </div>
+        <span class="total-registros">{{ actividades().length }} actividades</span>
+      </div>
 
-@for (actividad of actividades(); track actividad.id) {
-    <p>{{ actividad.nombre }}</p>
-}
+      <div class="barra-herramientas">
+        <input #busq type="search" class="ug-input" aria-label="Buscar actividad por nombre"
+          placeholder="Buscar actividad por nombre..." (input)="searchActividades(busq)" />
+        <span class="contador">Mostrando {{ filteredActividades().length }} actividades</span>
+      </div>
 
-<h2>Categorías</h2>
+      <div class="tabla-contenedor">
+        <table class="ug-table">
+          <thead>
+            <tr>
+              <th scope="col">Actividad</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Organizador</th>
+              <th scope="col">Fecha y hora</th>
+              <th scope="col">Lugar</th>
+              <th scope="col">Cupos</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (actividad of filteredActividades(); track actividad.id) {
+              <tr>
+                <td><strong>{{ actividad.nombre }}</strong><small>{{ actividad.descripcion }}</small></td>
+                <td>{{ nombreCategoria(actividad.categoriaId) }}</td>
+                <td>{{ nombreOrganizador(actividad.organizadorId) }}</td>
+                <td>{{ actividad.fecha }}<small>{{ actividad.hora }}</small></td>
+                <td>{{ actividad.lugar }}</td>
+                <td>{{ actividad.cupos }}</td>
+                <td><span class="ug-status" [class.ug-status-success]="actividad.activo"
+                  [class.ug-status-danger]="!actividad.activo">{{ actividad.activo ? 'Activa' : 'Inactiva' }}</span></td>
+                <td>
+                  <div class="acciones-tabla">
+                    <button type="button" class="ug-btn ug-btn-secondary" [disabled]="!listo() || deleting()" (click)="openEditActividad(actividad)">Editar</button>
+                    <button type="button" class="ug-btn ug-btn-danger" [disabled]="!listo() || deleting()" (click)="deleteActividad(actividad)">Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8" class="mensaje-tabla">
+                  @if (actividadesCargadas()) {
+                    No se encontraron actividades.
+                  } @else if (error()) {
+                    No se pudo cargar toda la información.
+                  } @else {
+                    Cargando actividades…
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
 
-@for (categoria of categorias(); track categoria.id) {
-    <p>{{ categoria.nombre }}</p>
-}
+<ng-template #actividadModalRef>
+  <div class="dialogo-actividad-encabezado">
+    <div>
+      <span class="etiqueta-superior">GESTIÓN DE ACTIVIDADES</span>
+      <h2 mat-dialog-title>{{ editingId === null ? 'Nueva actividad' : 'Editar actividad' }}</h2>
+    </div>
+    <button type="button" class="dialogo-actividad-cerrar" mat-dialog-close [disabled]="saving()" aria-label="Cerrar formulario">×</button>
+  </div>
 
-<h2>Organizadores</h2>
+  <form [formGroup]="formActividad" (ngSubmit)="saveActividad()" novalidate>
+    <mat-dialog-content class="dialogo-actividad-contenido">
+      <fieldset class="campos-actividad" [disabled]="saving()">
+        @let nombre = formActividad.controls.nombre;
+        @let descripcion = formActividad.controls.descripcion;
+        @let categoria = formActividad.controls.categoriaId;
+        @let organizador = formActividad.controls.organizadorId;
+        @let fecha = formActividad.controls.fecha;
+        @let hora = formActividad.controls.hora;
+        @let lugar = formActividad.controls.lugar;
+        @let cupos = formActividad.controls.cupos;
 
-@for (organizador of organizadores(); track organizador.id) {
-    <p>{{ organizador.nombreCompleto }}</p>
-}
+        <div class="campo-actividad campo-actividad-ancho">
+          <label for="actividad-nombre">Nombre *</label>
+          <input id="actividad-nombre" class="ug-input" type="text" formControlName="nombre" required
+            placeholder="Ej. Torneo de Fútbol" [attr.aria-invalid]="nombre.touched && nombre.invalid" />
+          @if (nombre.touched && nombre.invalid) {
+            <small class="campo-error">Ingresa un nombre de 3 a 90 caracteres.</small>
+          }
+        </div>
+
+        <div class="campo-actividad">
+          <label for="actividad-categoria">Categoría *</label>
+          <select id="actividad-categoria" class="ug-input" formControlName="categoriaId" required [attr.aria-invalid]="categoria.touched && categoria.invalid">
+            <option value="">Selecciona una categoría</option>
+            @for (item of categorias(); track item.id) {
+              @if (categoriaDisponible(item)) {
+                <option [value]="item.id">{{ item.nombre }}{{ item.activa ? '' : ' (inactiva)' }}</option>
+              }
+            }
+          </select>
+          @if (categoria.touched && categoria.invalid) {
+            <small class="campo-error">Selecciona una categoría.</small>
+          }
+        </div>
+
+        <div class="campo-actividad">
+          <label for="actividad-organizador">Organizador *</label>
+          <select id="actividad-organizador" class="ug-input" formControlName="organizadorId" required [attr.aria-invalid]="organizador.touched && organizador.invalid">
+            <option value="">Selecciona un organizador</option>
+            @for (item of organizadores(); track item.id) {
+              @if (organizadorDisponible(item)) {
+                <option [value]="item.id">{{ item.nombreCompleto }}{{ item.activo ? '' : ' (inactivo)' }}</option>
+              }
+            }
+          </select>
+          @if (organizador.touched && organizador.invalid) {
+            <small class="campo-error">Selecciona un organizador.</small>
+          }
+        </div>
+
+        <div class="campo-actividad">
+          <label for="actividad-fecha">Fecha *</label>
+          <input id="actividad-fecha" class="ug-input" type="date" formControlName="fecha" required [attr.aria-invalid]="fecha.touched && fecha.invalid" />
+          @if (fecha.touched && fecha.invalid) {
+            <small class="campo-error">Selecciona una fecha válida.</small>
+          }
+        </div>
+
+        <div class="campo-actividad">
+          <label for="actividad-hora">Hora *</label>
+          <input id="actividad-hora" class="ug-input" type="time" formControlName="hora" required [attr.aria-invalid]="hora.touched && hora.invalid" />
+          @if (hora.touched && hora.invalid) {
+            <small class="campo-error">Selecciona una hora válida.</small>
+          }
+        </div>
+
+        <div class="campo-actividad">
+          <label for="actividad-lugar">Lugar *</label>
+          <input id="actividad-lugar" class="ug-input" type="text" formControlName="lugar" required
+            placeholder="Ej. Cancha universitaria" [attr.aria-invalid]="lugar.touched && lugar.invalid" />
+          @if (lugar.touched && lugar.invalid) {
+            <small class="campo-error">Ingresa un lugar de 3 a 120 caracteres.</small>
+          }
+        </div>
+
+        <div class="campo-actividad">
+          <label for="actividad-cupos">Cupos *</label>
+          <input id="actividad-cupos" class="ug-input" type="number" min="1" step="1" formControlName="cupos" required [attr.aria-invalid]="cupos.touched && cupos.invalid" />
+          @if (cupos.touched && cupos.invalid) {
+            <small class="campo-error">Ingresa un número entero mayor o igual a 1.</small>
+          }
+        </div>
+
+        <div class="campo-actividad campo-actividad-ancho">
+          <label for="actividad-descripcion">Descripción *</label>
+          <textarea id="actividad-descripcion" class="ug-input" formControlName="descripcion" rows="3" required
+            placeholder="Describe en qué consiste la actividad" [attr.aria-invalid]="descripcion.touched && descripcion.invalid"></textarea>
+          @if (descripcion.touched && descripcion.invalid) {
+            <small class="campo-error">Ingresa una descripción de 10 a 250 caracteres.</small>
+          }
+        </div>
+
+        <label class="check-actividad"><input type="checkbox" formControlName="activo" /> Actividad activa</label>
+      </fieldset>
+
+      @if (formError()) {
+        <app-alerta-mensaje tipo="error" [mensaje]="formError()" (cerrar)="formError.set('')" />
+      }
+    </mat-dialog-content>
+    <mat-dialog-actions align="end" class="dialogo-actividad-acciones">
+      <button type="button" class="ug-btn ug-btn-secondary" mat-dialog-close [disabled]="saving()">Cancelar</button>
+      <button type="submit" class="ug-btn ug-btn-primary" [disabled]="saving()">
+        @if (saving()) {
+          Guardando…
+        } @else {
+          {{ editingId === null ? 'Guardar actividad' : 'Guardar cambios' }}
+        }
+      </button>
+    </mat-dialog-actions>
+  </form>
+</ng-template>

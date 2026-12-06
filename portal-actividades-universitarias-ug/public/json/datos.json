@@ -42,7 +42,6 @@
   ],
   "actividades": [
     {
-      "id": "1",
       "nombre": "Torneo de Fútbol",
       "descripcion": "Competencia deportiva entre facultades.",
       "categoriaId": "2",
@@ -51,7 +50,8 @@
       "hora": "10:00",
       "lugar": "Cancha universitaria",
       "cupos": 60,
-      "activo": true
+      "activo": true,
+      "id": "1"
     },
     {
       "id": "2",
