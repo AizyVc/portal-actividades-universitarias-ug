@@ -1,0 +1,102 @@
+
+<section class="lista-valoraciones-container">
+
+  <!-- Encabezado -->
+  <div class="encabezado-seccion">
+    <div>
+      <h2>Lista de valoraciones</h2>
+      <p>
+        Conoce las opiniones de los estudiantes sobre las actividades
+        culturales, deportivas y de bienestar.
+      </p>
+    </div>
+
+    <span class="total-registros">
+      {{ valoraciones().length }} valoraciones registradas
+    </span>
+  </div>
+
+  <!-- Mensaje de error -->
+  @if (errorServicio(); as error) {
+    <app-alerta-mensaje
+      tipo="error"
+      [mensaje]="error"
+      [cerrable]="false">
+    </app-alerta-mensaje>
+  }
+
+  <!-- Cargando -->
+  @if (cargando()) {
+    <p class="mensaje-carga">Cargando valoraciones...</p>
+  } @else {
+
+    <!-- Contenedor de tarjetas -->
+    <div class="grid-valoraciones">
+
+      @for (item of valoraciones(); track item.id) {
+
+        <app-card-general
+          [titulo]="item.actividad"
+          [descripcion]="item.comentario">
+
+          <!-- Encabezado de la tarjeta -->
+          <div class="card-etiqueta" card-encabezado>
+            @if (item.destacada) {
+              <span class="etiqueta-destacada">
+                Destacada
+              </span>
+            } @else {
+              <span class="etiqueta-normal">
+                Valoración
+              </span>
+            }
+          </div>
+
+          <!-- Información del estudiante -->
+          <div class="informacion-valoracion">
+
+            <div class="dato-valoracion">
+              <span class="dato-label">Estudiante</span>
+              <strong>{{ item.estudiante }}</strong>
+            </div>
+
+            <div class="dato-valoracion">
+              <span class="dato-label">Fecha</span>
+              <strong>{{ item.fecha }}</strong>
+            </div>
+
+            <!-- Calificación -->
+            <div class="dato-valoracion">
+              <span class="dato-label">Calificación</span>
+
+              <div class="estrellas">
+                @for (estrella of [1, 2, 3, 4, 5]; track estrella) {
+                  <span [class.activa]="estrella <= item.calificacion">
+                    ★
+                  </span>
+                }
+
+                <strong>{{ item.calificacion }}/5</strong>
+              </div>
+            </div>
+
+          </div>
+
+        </app-card-general>
+
+      } @empty {
+
+        <div class="sin-valoraciones">
+          <h3>No hay valoraciones registradas</h3>
+          <p>
+            Cuando los estudiantes registren sus opiniones,
+            aparecerán aquí.
+          </p>
+        </div>
+
+      }
+
+    </div>
+  }
+
+</section>

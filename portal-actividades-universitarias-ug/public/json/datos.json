@@ -62,6 +62,16 @@
       "fechaInscripcion": "2026-12-04",
       "estado": "Cancelada",
       "aceptaCondiciones": true
+    },
+    {
+      "estudiante": "Carlos Bajaña",
+      "correo": "rosbajana@ug.edu.ec",
+      "actividadId": "UD7iHcC5IvE",
+      "actividadNombre": "Torneo de Ajedrez",
+      "fechaInscripcion": "2025-11-04",
+      "estado": "Pendiente",
+      "aceptaCondiciones": true,
+      "id": "5S72TnyX1-E"
     }
   ],
   "organizadores": [
@@ -73,6 +83,24 @@
       "fechaIngreso": "2026-01-15",
       "activo": true,
       "id": "1"
+    },
+    {
+      "nombreCompleto": "José José",
+      "correoElectronico": "045josechumbo@gmail.com",
+      "telefono": "0945632587",
+      "cargo": "Coordinador",
+      "fechaIngreso": "2026-08-10",
+      "activo": true,
+      "id": "ZqbzFH_yJSg"
+    },
+    {
+      "nombreCompleto": "El Rubius",
+      "correoElectronico": "hermanoseternos@gmail.com",
+      "telefono": "0912345678",
+      "cargo": "Coordinador",
+      "fechaIngreso": "2026-12-11",
+      "activo": true,
+      "id": "pTqwyX8Scag"
     }
   ],
   "valoraciones": [
@@ -120,6 +148,42 @@
       "comentario": "El mejor de todos los tiempos.",
       "destacada": true,
       "id": "Ij-W6F54y9o"
+    },
+    {
+      "actividad": "Torneo de Ajedrez",
+      "estudiante": "Lorena Marquez",
+      "calificacion": 4,
+      "fecha": "2024-09-04",
+      "comentario": "Muy buen evento.",
+      "destacada": true,
+      "id": "h1uWP4tCrkQ"
+    },
+    {
+      "actividad": "Concierto Universitario",
+      "estudiante": "Andres Rodrigues",
+      "calificacion": 2,
+      "fecha": "2025-10-19",
+      "comentario": "Malos cantantes invitaron.",
+      "destacada": false,
+      "id": "FKk91sOTCx8"
+    },
+    {
+      "actividad": "Torneo de Roblox",
+      "estudiante": "Raul Alvarez",
+      "calificacion": 5,
+      "fecha": "2027-01-26",
+      "comentario": "Excelente servicio amigos.",
+      "destacada": true,
+      "id": "k5zC0HUHyKQ"
+    },
+    {
+      "actividad": "Torneo de Roblox",
+      "estudiante": "Julian Sanchez",
+      "calificacion": 4,
+      "fecha": "2026-12-11",
+      "comentario": "Ninguna amigo",
+      "destacada": true,
+      "id": "viSviidbo1g"
     }
   ],
   "actividades": [
@@ -200,6 +264,33 @@
       "cupos": 48,
       "activo": true,
       "imagen": "https://images.pexels.com/photos/6203559/pexels-photo-6203559.jpeg?w=800"
+    },
+    {
+      "nombre": "Torneo de Ajedrez",
+      "descripcion": "Torneo de ajedrez estudiantil",
+      "categoriaId": "2",
+      "organizadorId": "ZqbzFH_yJSg",
+      "fecha": "2027-01-11",
+      "hora": "09:30",
+      "lugar": "Auditorio principal",
+      "cupos": 30,
+      "activo": true,
+      "imagen": "https://ute.edu.ec/wp-content/uploads/2024/03/primera-edicion-torneo-ajedrez-ute-6.jpeg",
+      "id": "UD7iHcC5IvE"
+    },
+    {
+      "nombre": "Torneo de Roblox",
+      "descripcion": "Torneo de roblox presencial",
+      "categoriaId": "2",
+      "organizadorId": "pTqwyX8Scag",
+      "fecha": "2026-12-19",
+      "hora": "11:10",
+      "lugar": "En linea",
+      "cupos": 30,
+      "activo": true,
+      "imagen": "https://cdn.mos.cms.futurecdn.net/WUdnquJWWuu73Mbt6Ek3KW-650-80.jpg.webp",
+      "id": "RUvt0Mhb2vQ"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

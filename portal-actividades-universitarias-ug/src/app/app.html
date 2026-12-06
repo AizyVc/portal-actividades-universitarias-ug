@@ -1,3 +1,4 @@
+
 <header class="ug-topbar">
   <div class="ug-brand">
     <span class="etiqueta-superior">
@@ -8,86 +9,122 @@
 
   <!-- Navegación para escritorio -->
   <nav class="main-nav desktop-nav" aria-label="Navegación principal">
+
     <a routerLink="/actividades" routerLinkActive="active" (click)="closeMenu()">
       Actividades
     </a>
+
     <a routerLink="/lista-actividades" routerLinkActive="active" (click)="closeMenu()">
       Lista de actividades
     </a>
+
     <a routerLink="/categorias" routerLinkActive="active" (click)="closeMenu()">
       Categorias
     </a>
+
     <a routerLink="/organizadores" routerLinkActive="active" (click)="closeMenu()">
       Organizadores
     </a>
+
     <a routerLink="/inscripciones" routerLinkActive="active" (click)="closeMenu()">
       Inscripciones
     </a>
+
     <a routerLink="/valoraciones" routerLinkActive="active" (click)="closeMenu()">
       Valoraciones
     </a>
-    <a (click)="closeMenu()">
+
+    <a routerLink="/lista-valoraciones" routerLinkActive="active" (click)="closeMenu()">
       Lista de valoraciones
     </a>
+
   </nav>
 
   <!-- Botón hamburguesa para móviles -->
-  <button class="menu-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="openMenu()"
+  <button
+    class="menu-toggle"
+    type="button"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="openMenu()"
     aria-label="Abrir o cerrar menú">
+
     <span [class.open]="openMenu()"></span>
     <span [class.open]="openMenu()"></span>
     <span [class.open]="openMenu()"></span>
+
   </button>
 </header>
 
-<div class="menu-backdrop" [class.show]="openMenu()" (click)="closeMenu()"></div>
+<div
+  class="menu-backdrop"
+  [class.show]="openMenu()"
+  (click)="closeMenu()">
+</div>
 
 <!-- Menú móvil -->
-<aside class="mobile-menu" [class.open]="openMenu()" aria-label="Menú de navegación móvil">
+<aside
+  class="mobile-menu"
+  [class.open]="openMenu()"
+  aria-label="Menú de navegación móvil">
+
   <div class="mobile-menu-header">
     <div>
       <span>PORTAL UG</span>
       <h2>Navegación</h2>
     </div>
-    <button type="button" class="close-menu" (click)="closeMenu()" aria-label="Cerrar menú">
+
+    <button
+      type="button"
+      class="close-menu"
+      (click)="closeMenu()"
+      aria-label="Cerrar menú">
       &times;
     </button>
   </div>
 
   <nav class="mobile-nav">
+
     <a routerLink="/actividades" routerLinkActive="active" (click)="closeMenu()">
       <span class="nav-indicator"></span>
       Actividades
     </a>
+
     <a routerLink="/lista-actividades" routerLinkActive="active" (click)="closeMenu()">
       <span class="nav-indicator"></span>
       Lista de actividades
     </a>
+
     <a routerLink="/categorias" routerLinkActive="active" (click)="closeMenu()">
       <span class="nav-indicator"></span>
       Categorias
     </a>
+
     <a routerLink="/organizadores" routerLinkActive="active" (click)="closeMenu()">
       <span class="nav-indicator"></span>
       Organizadores
     </a>
+
     <a routerLink="/inscripciones" routerLinkActive="active" (click)="closeMenu()">
       <span class="nav-indicator"></span>
       Inscripciones
     </a>
+
     <a routerLink="/valoraciones" routerLinkActive="active" (click)="closeMenu()">
       <span class="nav-indicator"></span>
       Valoraciones
     </a>
-    <a (click)="closeMenu()">
+
+    <a routerLink="/lista-valoraciones" routerLinkActive="active" (click)="closeMenu()">
       <span class="nav-indicator"></span>
       Lista de valoraciones
     </a>
+
   </nav>
 
   <div class="mobile-menu-footer">
     Universidad de Guayaquil
   </div>
+
 </aside>
 
 <main class="ug-main">

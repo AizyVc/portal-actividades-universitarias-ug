@@ -1,8 +1,8 @@
 export interface Valoracion {
-  id: number;
+  id: number | string;
   actividad: string;
   estudiante: string;
-  calificacion: number; // 1 a 5
+  calificacion: number;
   comentario: string;
   destacada: boolean;
   fecha: string;
