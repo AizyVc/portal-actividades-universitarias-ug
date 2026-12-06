@@ -75,5 +75,51 @@
       "id": "1"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "valoraciones": [
+    {
+      "actividad": "Taller de Danza Folclórica",
+      "estudiante": "Carlos Andrade",
+      "calificacion": 4,
+      "fecha": "2026-11-22",
+      "comentario": "Muy dinámico, solo faltó un poco más de ventilación en el aula.",
+      "destacada": true,
+      "id": "2"
+    },
+    {
+      "id": "3",
+      "actividad": "Clase de Yoga y Bienestar",
+      "estudiante": "Valeria Mendoza",
+      "calificacion": 5,
+      "comentario": "Ideal para liberar estrés antes de exámenes.",
+      "destacada": true,
+      "fecha": "2026-11-28"
+    },
+    {
+      "actividad": "Taller de Danza Folclórica",
+      "estudiante": "Jose Sanchez",
+      "calificacion": 3,
+      "fecha": "2002-07-04",
+      "comentario": "Nada de comentarios.",
+      "destacada": true,
+      "id": "__8rwGnx8bo"
+    },
+    {
+      "actividad": "Exposición de Arte Estudiantil",
+      "estudiante": "Carlos Bajaña",
+      "calificacion": 3,
+      "fecha": "2025-12-14",
+      "comentario": "Regular la actividad.  ",
+      "destacada": true,
+      "id": "0BUlZ5a_j4w"
+    },
+    {
+      "actividad": "Clase de Yoga y Bienestar",
+      "estudiante": "Julio Iglesias",
+      "calificacion": 3,
+      "fecha": "2026-11-11",
+      "comentario": "El mejor de todos los tiempos.",
+      "destacada": true,
+      "id": "Ij-W6F54y9o"
+    }
+  ]
 }
