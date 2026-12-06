@@ -1,29 +1,11 @@
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  ElementRef,
-  OnInit,
-  ViewChild,
-  computed,
-  inject,
-  signal
-} from '@angular/core';
-
-import {
-  FormBuilder,
-  ReactiveFormsModule,
-  Validators
-} from '@angular/forms';
-
+import { Component, ElementRef, OnInit, ViewChild, computed, inject, signal} from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-
-import type {
-  EstadoInscripcion,
-  Inscripcion
-} from '../../models/inscripcion';
-
+import type { EstadoInscripcion, Inscripcion } from '../../models/inscripcion';
 import { InscripcionesService } from '../../services/inscripciones';
 import { ConfirmacionService } from '../../services/confirmacion';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-inscripciones',
@@ -59,7 +41,7 @@ export class Inscripciones implements OnInit {
   readonly error = signal('');
   readonly errorFormulario = signal('');
 
-  readonly idEdicion = signal<number | null>(null);
+  readonly idEdicion = signal<string | null>(null);
   readonly modoVista = signal(false);
 
   readonly formulario = this.fb.nonNullable.group({
@@ -160,99 +142,100 @@ export class Inscripciones implements OnInit {
   }
 
   // Actualizar inscripción
-  guardar(): void {
-    this.errorFormulario.set('');
+  
+  async guardar(): Promise<void> {
+  this.errorFormulario.set('');
 
-    if (this.modoVista()) {
-      return;
-    }
-
-    if (this.formulario.invalid) {
-      this.formulario.markAllAsTouched();
-
-      this.errorFormulario.set(
-        'Revisa los campos obligatorios del formulario.'
-      );
-      return;
-    }
-
-    const datos = this.formulario.getRawValue();
-
-    const actividad = this.actividades.find(
-      a => a.id === Number(datos.actividadId)
-    );
-
-    if (!actividad) {
-      this.errorFormulario.set(
-        'Selecciona una actividad válida.'
-      );
-      return;
-    }
-
-    const inscripcion: Omit<Inscripcion, 'id'> = {
-      estudiante: datos.estudiante.trim(),
-      correo: datos.correo.trim().toLowerCase(),
-      actividadId: actividad.id,
-      actividadNombre: actividad.nombre,
-      fechaInscripcion: datos.fechaInscripcion,
-      estado: datos.estado,
-      aceptaCondiciones: datos.aceptaCondiciones
-    };
-
-    try {
-      const id = this.idEdicion();
-
-      if (id !== null) {
-        this.servicio.actualizar({
-          id,
-          ...inscripcion
-        });
-
-        this.mensaje.set(
-          'Inscripción actualizada correctamente.'
-        );
-      } else {
-        this.servicio.crear(inscripcion);
-
-        this.mensaje.set(
-          'Inscripción registrada correctamente.'
-        );
-      }
-
-      this.error.set('');
-      this.cerrarFormulario();
-
-    } catch (e) {
-      this.errorFormulario.set(
-        this.obtenerError(e)
-      );
-    }
+  if (this.modoVista()) {
+    return;
   }
+
+  if (this.formulario.invalid) {
+    this.formulario.markAllAsTouched();
+    this.errorFormulario.set(
+      'Revisa los campos obligatorios del formulario.'
+    );
+    return;
+  }
+
+  const datos = this.formulario.getRawValue();
+
+  const actividad = this.actividades.find(
+    a => a.id === Number(datos.actividadId)
+  );
+
+  if (!actividad) {
+    this.errorFormulario.set(
+      'Selecciona una actividad válida.'
+    );
+    return;
+  }
+
+  const inscripcion: Omit<Inscripcion, 'id'> = {
+    estudiante: datos.estudiante.trim(),
+    correo: datos.correo.trim().toLowerCase(),
+    actividadId: actividad.id,
+    actividadNombre: actividad.nombre,
+    fechaInscripcion: datos.fechaInscripcion,
+    estado: datos.estado,
+    aceptaCondiciones: datos.aceptaCondiciones
+  };
+
+  try {
+    const id = this.idEdicion();
+
+    if (id !== null) {
+      await this.servicio.actualizar({
+        id,
+        ...inscripcion
+      });
+
+      this.mensaje.set(
+        'Inscripción actualizada correctamente.'
+      );
+    } else {
+      await this.servicio.crear(inscripcion);
+
+      this.mensaje.set(
+        'Inscripción registrada correctamente.'
+      );
+    }
+
+    this.error.set('');
+    this.cerrarFormulario();
+
+  } catch (e) {
+    this.errorFormulario.set(
+      this.obtenerError(e)
+    );
+  }
+}
+
 
   // Eliminar una inscripción
-  eliminar(item: Inscripcion): void {
-    this.confirmacion.confirmar(
-      'Eliminar inscripción',
-      `¿Estás segura de eliminar la inscripción de ${item.estudiante}? Esta acción no se puede deshacer.`
-    ).subscribe(confirmado => {
+  async eliminar(item: Inscripcion): Promise<void> {
+  try {
+    const confirmado = await firstValueFrom(
+      this.confirmacion.confirmar(
+        'Eliminar inscripción',
+        `¿Estás segura de eliminar la inscripción de ${item.estudiante}? Esta acción no se puede deshacer.`
+      )
+    );
 
-      if (confirmado !== true) {
-        return;
-      }
-      try {
-        this.servicio.eliminar(item.id);
-        this.error.set('');
-        this.mensaje.set(
-          'Inscripción eliminada correctamente.'
-        );
-
-      } catch (e) {
-        this.error.set(
-          this.obtenerError(e)
-        );
-      }
-    });
+    if (confirmado !== true) {
+      return;
+    }
+    await this.servicio.eliminar(item.id);
+    this.error.set('');
+    this.mensaje.set(
+      'Inscripción eliminada correctamente.'
+    );
+  } catch (e) {
+    this.error.set(
+      this.obtenerError(e)
+    );
   }
+}
   cerrarFormulario(): void {
     this.formDialog.nativeElement.close();
   }

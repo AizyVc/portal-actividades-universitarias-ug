@@ -4,7 +4,7 @@ export type EstadoInscripcion =
   | 'Cancelada';
 
 export interface Inscripcion {
-  id: number;
+  id: string;
   estudiante: string;
   correo: string;
   actividadId: number;

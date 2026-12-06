@@ -1,0 +1,68 @@
+
+{
+  "categorias": [
+    {
+      "id": 1,
+      "nombre": "Cultura",
+      "descripcion": "Talleres, exposiciones y conciertos universitarios.",
+      "icono": "theater_comedy",
+      "activa": true
+    },
+    {
+      "id": 2,
+      "nombre": "Deporte",
+      "descripcion": "Torneos, entrenamientos y competencias universitarias.",
+      "icono": "sports_soccer",
+      "activa": true
+    },
+    {
+      "id": 3,
+      "nombre": "Bienestar",
+      "descripcion": "Clases de yoga, meditación y actividades de autocuidado.",
+      "icono": "self_improvement",
+      "activa": true
+    }
+  ],
+  "inscripciones": [
+    {
+      "id": "1",
+      "estudiante": "María López García",
+      "correo": "maria.lopez@ug.edu.ec",
+      "actividadId": 1,
+      "actividadNombre": "Torneo de Fútbol",
+      "fechaInscripcion": "2026-12-01",
+      "estado": "Confirmada",
+      "aceptaCondiciones": true
+    },
+    {
+      "id": "2",
+      "estudiante": "José Ramírez Torres",
+      "correo": "jose.ramirez@ug.edu.ec",
+      "actividadId": 2,
+      "actividadNombre": "Taller de Teatro",
+      "fechaInscripcion": "2026-12-02",
+      "estado": "Pendiente",
+      "aceptaCondiciones": true
+    },
+    {
+      "id": "3",
+      "estudiante": "Ana Valverde Ruiz",
+      "correo": "ana.valverde@ug.edu.ec",
+      "actividadId": 3,
+      "actividadNombre": "Clase de Yoga",
+      "fechaInscripcion": "2026-12-03",
+      "estado": "Confirmada",
+      "aceptaCondiciones": true
+    },
+    {
+      "id": "4",
+      "estudiante": "Daniel Suárez Mena",
+      "correo": "daniel.suarez@ug.edu.ec",
+      "actividadId": 4,
+      "actividadNombre": "Concierto Universitario",
+      "fechaInscripcion": "2026-12-04",
+      "estado": "Cancelada",
+      "aceptaCondiciones": true
+    }
+  ]
+}

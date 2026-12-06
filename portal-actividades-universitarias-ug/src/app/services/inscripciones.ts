@@ -6,76 +6,56 @@ import type { Inscripcion } from '../models/inscripcion';
 })
 export class InscripcionesService {
 
-  private readonly clave = 'ug_inscripciones';
+  private readonly apiUrl = 'http://localhost:3000/inscripciones';
+
   readonly inscripciones = signal<Inscripcion[]>([]);
+
   async cargar(): Promise<void> {
-    try {
-      const guardados = localStorage.getItem(this.clave);
+    const registros = await this.solicitar<Inscripcion[]>(
+      this.apiUrl
+    );
 
-      if (guardados !== null) {
-        const datos = JSON.parse(guardados);
-
-        if (!Array.isArray(datos)) {
-          throw new Error('Los datos guardados no son válidos.');
-        }
-
-        this.inscripciones.set(datos);
-        return;
-      }
-
-      const respuesta = await fetch('/json/inscripciones.json');
-
-      if (!respuesta.ok) {
-        throw new Error('No se pudo cargar el archivo JSON.');
-      }
-
-      const datos = await respuesta.json();
-
-      if (!Array.isArray(datos)) {
-        throw new Error('El archivo JSON no contiene una lista válida.');
-      }
-
-      this.inscripciones.set(datos);
-      this.guardar();
-
-    } catch (error) {
-      throw new Error(
-        error instanceof Error
-          ? error.message
-          : 'No se pudieron cargar las inscripciones.'
-      );
+    if (!Array.isArray(registros)) {
+      throw new Error('Los datos de inscripciones no son válidos.');
     }
+
+    this.inscripciones.set(registros);
   }
 
-  // nueva inscripción
-  crear(nueva: Omit<Inscripcion, 'id'>): void {
-    const registros = this.inscripciones();
-
-    const existe = registros.some(
+  async crear(nueva: Omit<Inscripcion, 'id'>): Promise<void> {
+    const duplicada = this.inscripciones().some(
       item =>
         item.correo.toLowerCase() === nueva.correo.toLowerCase() &&
         item.actividadId === nueva.actividadId
     );
 
-    if (existe) {
-      throw new Error('El estudiante ya está inscrito en esta actividad.');
+    if (duplicada) {
+      throw new Error(
+        'El estudiante ya está inscrito en esta actividad.'
+      );
     }
 
-    const nuevoId = Math.max(0, ...registros.map(i => i.id)) + 1;
+    const creada = await this.solicitar<Inscripcion>(
+      this.apiUrl,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(nueva)
+      }
+    );
 
-    this.inscripciones.set([
+    this.inscripciones.update(registros => [
       ...registros,
-      { ...nueva, id: nuevoId }
+      creada
     ]);
-
-    this.guardar();
   }
 
-  // Actualizar inscripción existente
-  actualizar(inscripcion: Inscripcion): void {
+  async actualizar(inscripcion: Inscripcion): Promise<void> {
     const registros = this.inscripciones();
 
-    if (!registros.some(i => i.id === inscripcion.id)) {
+    if (!registros.some(item => item.id === inscripcion.id)) {
       throw new Error('La inscripción no existe.');
     }
 
@@ -87,37 +67,70 @@ export class InscripcionesService {
     );
 
     if (duplicada) {
-      throw new Error('El estudiante ya está inscrito en esta actividad.');
+      throw new Error(
+        'El estudiante ya está inscrito en esta actividad.'
+      );
     }
 
-    this.inscripciones.set(
-      registros.map(item =>
-        item.id === inscripcion.id ? inscripcion : item
-      )
+    const actualizada = await this.solicitar<Inscripcion>(
+      `${this.apiUrl}/${encodeURIComponent(inscripcion.id)}`,
+      {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(inscripcion)
+      }
     );
 
-    this.guardar();
+    this.inscripciones.update(registros =>
+      registros.map(item =>
+        item.id === actualizada.id ? actualizada : item
+      )
+    );
   }
 
-  // Eliminar una inscripción
-  eliminar(id: number): void {
-    const registros = this.inscripciones();
-
-    if (!registros.some(item => item.id === id)) {
+  async eliminar(id: string): Promise<void> {
+    if (!this.inscripciones().some(item => item.id === id)) {
       throw new Error('La inscripción no existe.');
     }
 
-    this.inscripciones.set(
+    await this.solicitar<unknown>(
+      `${this.apiUrl}/${encodeURIComponent(id)}`,
+      {
+        method: 'DELETE'
+      }
+    );
+
+    this.inscripciones.update(registros =>
       registros.filter(item => item.id !== id)
     );
-
-    this.guardar();
   }
 
-  private guardar(): void {
-    localStorage.setItem(
-      this.clave,
-      JSON.stringify(this.inscripciones())
-    );
+  private async solicitar<T>(
+    url: string,
+    opciones?: RequestInit
+  ): Promise<T> {
+
+    let respuesta: Response;
+
+    try {
+      respuesta = await fetch(url, opciones);
+    } catch {
+      throw new Error(
+        'No se pudo conectar con JSON Server. Verifica que esté ejecutándose en el puerto 3000.'
+      );
+    }
+
+    if (!respuesta.ok) {
+      throw new Error(
+        `No se pudo completar la operación. Código HTTP: ${respuesta.status}.`
+      );
+    }
+
+    if (respuesta.status === 204 || opciones?.method === 'DELETE') {
+  return undefined as T;
+ }
+return respuesta.json() as Promise<T>;
   }
 }
