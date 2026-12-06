@@ -29,6 +29,7 @@ export class OrganizadoresService {
 
     //--------------------------------
     // Obtener organizadores activos
+    // Serviría si se da uso a través de la manipulación directa del JSON, pero por ahora solo usar el Get general
     //--------------------------------
     getOrganizadoresActivos(): Observable<Organizadores[]> {
         return this.getOrganizadores().pipe(
