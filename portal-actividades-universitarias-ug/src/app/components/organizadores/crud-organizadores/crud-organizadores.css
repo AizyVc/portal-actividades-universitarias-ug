@@ -1,0 +1,330 @@
+:host {
+    display: block;
+    color: var(--ug-color-text);
+    font-family: var(--ug-font-family);
+}
+
+.pagina-organizadores {
+    min-height: 100vh;
+    padding: 32px 24px;
+    background: var(--ug-color-background);
+}
+
+.contenido-organizadores {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.encabezado-seccion,
+.titulo-listado,
+.barra-herramientas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.encabezado-seccion {
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.encabezado-seccion h1 {
+    margin: 6px 0 8px;
+    color: var(--ug-color-primary);
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.encabezado-seccion p {
+    margin: 0;
+    color: var(--ug-color-text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.etiqueta-superior {
+    color: var(--ug-color-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.encabezado-seccion > .ug-btn {
+    flex-shrink: 0;
+}
+
+/* Listado y buscador */
+.tarjeta-listado {
+    padding: 28px;
+}
+
+.titulo-listado {
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.titulo-listado h2 {
+    margin: 0;
+    color: var(--ug-color-primary);
+    font-size: 21px;
+}
+
+.titulo-listado p {
+    margin: 6px 0 0;
+    color: var(--ug-color-text-muted);
+    font-size: 13px;
+}
+
+.total-registros {
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: #eaf5fc;
+    color: var(--ug-color-primary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.barra-herramientas {
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.barra-herramientas .ug-input {
+    max-width: 450px;
+    min-height: 46px;
+}
+
+.contador {
+    color: var(--ug-color-text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Tabla y acciones */
+.tabla-contenedor {
+    overflow-x: auto;
+    border: 1px solid var(--ug-color-border);
+    border-radius: 11px;
+}
+
+.ug-table {
+    min-width: 760px;
+}
+
+.ug-table td {
+    vertical-align: middle;
+}
+
+.acciones-tabla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.acciones-tabla .ug-btn {
+    min-height: auto;
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 12px;
+}
+
+.acciones-tabla .ug-btn-secondary {
+    color: var(--ug-color-secondary);
+}
+
+.acciones-tabla .ug-btn-danger {
+    color: var(--ug-color-danger);
+}
+
+.acciones-tabla .ug-btn-secondary:hover:not(:disabled) {
+    background: #eaf2fc;
+}
+
+.acciones-tabla .ug-btn-danger:hover:not(:disabled) {
+    background: var(--ug-bg-danger);
+}
+
+/* Diálogo de la sección de organizadores */
+.dialogo-organizador-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 28px 12px;
+}
+
+.dialogo-organizador-encabezado h2 {
+    margin: 6px 0 0;
+    padding: 0;
+    color: var(--ug-color-primary);
+    font-family: var(--ug-font-family);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.dialogo-organizador-encabezado h2::before {
+    display: none;
+}
+
+.dialogo-organizador-cerrar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ug-color-text-muted);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dialogo-organizador-cerrar:hover:not(:disabled) {
+    background: #eff6ff;
+    color: var(--ug-color-primary);
+}
+
+.dialogo-organizador-cerrar:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+mat-dialog-content.dialogo-organizador-contenido {
+    padding: 8px 28px 16px;
+}
+
+/* Campos y validaciones */
+.campos-organizador {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.campo-organizador {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo-organizador-ancho,
+.check-organizador {
+    grid-column: 1 / -1;
+}
+
+.campo-organizador label,
+.check-organizador {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo-organizador .ug-input {
+    border-color: #ccd8e5;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.campo-organizador .ug-input:focus {
+    border-color: var(--ug-color-secondary);
+}
+
+.campo-organizador .ug-input[aria-invalid="true"] {
+    border-color: var(--ug-color-danger);
+}
+
+.check-organizador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.check-organizador input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--ug-color-secondary);
+}
+
+.campo-error {
+    color: var(--ug-color-danger);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.alerta-organizador {
+    display: block;
+    margin: 14px 0 0;
+    padding: 14px 17px;
+    border: 1px solid #f5b9b6;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+mat-dialog-actions.dialogo-organizador-acciones {
+    gap: 12px;
+    padding: 8px 28px 24px;
+}
+
+/* Listado en pantallas pequeñas */
+@media (max-width: 768px) {
+    .pagina-organizadores {
+        padding: 18px 12px;
+    }
+
+    .encabezado-seccion,
+    .titulo-listado,
+    .barra-herramientas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .encabezado-seccion h1 {
+        font-size: 25px;
+    }
+
+    .tarjeta-listado {
+        padding: 18px;
+    }
+
+    .total-registros {
+        align-self: flex-start;
+    }
+
+    .barra-herramientas .ug-input {
+        max-width: none;
+    }
+}
+
+/* Diálogo en pantallas pequeñas */
+@media (max-width: 520px) {
+    .dialogo-organizador-encabezado,
+    mat-dialog-content.dialogo-organizador-contenido,
+    mat-dialog-actions.dialogo-organizador-acciones {
+        padding-inline: 20px;
+    }
+
+    .campos-organizador {
+        grid-template-columns: 1fr;
+    }
+
+    mat-dialog-actions.dialogo-organizador-acciones {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .dialogo-organizador-acciones .ug-btn {
+        width: 100%;
+    }
+}
