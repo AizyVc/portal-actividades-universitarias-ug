@@ -1,1 +1,176 @@
-/* You can add global styles to this file, and also import other style files */
+/* SISTEMA DE DISEÑO */
+
+:root {
+    --ug-color-primary: #0b3b82;
+    --ug-color-secondary: #1565a9;
+    --ug-color-accent: #2fb5d9;
+
+    /* Fondos varios */
+    --ug-color-background: #f5f8fc;
+    --ug-color-surface: #ffffff;
+    --ug-color-border: #d9e2ec;
+
+    /* Tipografía */
+    --ug-color-text: #1f2d3d;
+    --ug-color-text-muted: #64748b;
+    --ug-font-family: 'Roboto', Arial, sans-serif;
+
+    /* colores de Estados */
+    --ug-color-success: #166342;
+    --ug-color-warning: #795000;
+    --ug-color-danger: #b42318;
+
+    --ug-bg-success: #e7f7ef;
+    --ug-bg-warning: #fff5da;
+    --ug-bg-danger: #fdeceb;
+
+    /* Bordes */
+    --ug-radius-sm: 8px;
+    --ug-radius-md: 10px;
+    --ug-radius-lg: 14px;
+    --ug-shadow: 0 3px 14px rgba(11, 59, 130, 0.05);
+}
+
+body {
+    font-family: var(--ug-font-family);
+}
+
+/* TARJETAS REUTILIZABLES */
+
+.ug-card {
+    background: var(--ug-color-surface);
+    border: 1px solid var(--ug-color-border);
+    border-radius: var(--ug-radius-lg);
+    box-shadow: var(--ug-shadow);
+    padding: 24px;
+}
+
+/* BOTONES REUTILIZABLES */
+
+.ug-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--ug-radius-md);
+    font-family: var(--ug-font-family);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.ug-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ug-btn-primary {
+    background-color: var(--ug-color-secondary);
+    color: #ffffff;
+}
+
+.ug-btn-primary:hover:not(:disabled) {
+    background-color: var(--ug-color-primary);
+}
+
+.ug-btn-secondary {
+    background-color: #ffffff;
+    color: var(--ug-color-primary);
+    border-color: var(--ug-color-secondary);
+}
+
+.ug-btn-secondary:hover:not(:disabled) {
+    background-color: #eff6ff;
+}
+
+.ug-btn-danger {
+    background-color: var(--ug-color-danger);
+    color: #ffffff;
+}
+
+.ug-btn-danger:hover:not(:disabled) {
+    background-color: #8f1d14;
+}
+
+/* CAMPOS DEL FORMULARIO */
+
+.ug-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--ug-color-border);
+    border-radius: var(--ug-radius-sm);
+    background-color: #ffffff;
+    color: var(--ug-color-text);
+    font-family: var(--ug-font-family);
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.ug-input:focus {
+    outline: none;
+    border-color: var(--ug-color-secondary);
+    box-shadow: 0 0 0 3px rgba(47, 181, 217, 0.15);
+}
+
+/* TABLAS */
+
+.ug-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ug-table th {
+    background-color: #eaf2fc;
+    color: var(--ug-color-primary);
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ug-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--ug-color-border);
+    color: var(--ug-color-text);
+    font-size: 13px;
+}
+
+.ug-table tbody tr:hover {
+    background-color: #f8fbff;
+}
+
+/* ESTADOS DE REGISTROS */
+
+.ug-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ug-status-success {
+    background-color: var(--ug-bg-success);
+    color: var(--ug-color-success);
+}
+
+.ug-status-warning {
+    background-color: var(--ug-bg-warning);
+    color: var(--ug-color-warning);
+}
+
+.ug-status-danger {
+    background-color: var(--ug-bg-danger);
+    color: var(--ug-color-danger);
+}
+
+@media (max-width: 768px) {
+    .ug-card {
+        padding: 16px;
+    }
+}
