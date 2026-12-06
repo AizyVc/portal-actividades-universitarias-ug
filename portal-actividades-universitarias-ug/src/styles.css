@@ -31,10 +31,18 @@
   --ug-shadow: 0 3px 14px rgba(11, 59, 130, 0.05);
 }
 
-body {
-  font-family: var(--ug-font-family);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
+body {
+  margin: 0;
+  font-family: var(--ug-font-family);
+  background-color: var(--ug-color-background);
+  color: var(--ug-color-text);
+}
 /* TARJETAS REUTILIZABLES */
 
 .ug-card {
