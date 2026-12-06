@@ -1,0 +1,260 @@
+<div class="pagina-categorias">
+  <div class="contenido-categorias">
+    <header class="encabezado-seccion">
+      <div>
+        <h1>Gestionar categorías</h1>
+        <p>Organiza las categorías que se asignan a las actividades.</p>
+      </div>
+
+      <button
+        type="button"
+        class="ug-btn ug-btn-primary"
+        [disabled]="categorias() === null"
+        (click)="openNewCategoria()">
+        + Nueva categoría
+      </button>
+    </header>
+
+    @if (error()) {
+      <p class="ug-status ug-status-danger" role="alert">{{ error() }}</p>
+    }
+
+    <section class="ug-card tarjeta-listado">
+      <div class="titulo-listado">
+        <div>
+            <h2>Categorías registradas</h2>
+            <p>Consulta y administra los registros existentes.</p>
+        </div>
+
+        <span class="total-registros">
+            {{ categorias()?.length ?? 0 }} categorías
+        </span>
+      </div>
+
+      <div class="barra-herramientas">
+        <input
+          #busq
+          class="ug-input"
+          type="search"
+          aria-label="Buscar categoría por nombre"
+          placeholder="Buscar categoría por nombre..."
+          (input)="searchCategorias(busq)"
+        />
+        <span class="contador">Mostrando {{ filteredCategorias().length }} categorias</span>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table class="ug-table">
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Ícono</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (categoria of filteredCategorias(); track categoria.id) {
+              <tr>
+                <td><strong>{{ categoria.nombre }}</strong></td>
+                <td>{{ categoria.descripcion }}</td>
+                <td>
+                  <mat-icon fontSet="material-symbols-outlined">
+                    {{ categoria.icono }}
+                  </mat-icon>
+                </td>
+                <td>
+                  <span
+                    class="ug-status"
+                    [class.ug-status-success]="categoria.activa"
+                    [class.ug-status-danger]="!categoria.activa">
+                    {{ categoria.activa ? 'Activa' : 'Inactiva' }}
+                  </span>
+                </td>
+                <td>
+                  <div class="acciones-tabla">
+                    <button
+                        type="button"
+                        class="ug-btn ug-btn-secondary"
+                        (click)="openEditCategoria(categoria)">
+                        Editar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="ug-btn ug-btn-danger"
+                        (click)="deleteCategoria(categoria)">
+                        Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              @if (categorias() !== null) {
+                <tr>
+                  <td colspan="5">No se encontraron categorías.</td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<ng-template #categoriaModalRef>
+  <div class="dialogo-categoria-encabezado">
+    <div>
+      <span class="etiqueta-superior">GESTIÓN DE CATEGORÍAS</span>
+
+      <h2 mat-dialog-title>
+        {{ editingId === null ? 'Nueva categoría' : 'Editar categoría' }}
+      </h2>
+    </div>
+
+    <button
+      type="button"
+      class="dialogo-categoria-cerrar"
+      mat-dialog-close
+      [disabled]="saving()"
+      aria-label="Cerrar formulario">
+      ×
+    </button>
+  </div>
+
+  <form [formGroup]="formCategoria" (ngSubmit)="saveCategoria()" novalidate>
+    <mat-dialog-content class="dialogo-categoria-contenido">
+      <fieldset class="campos-categoria" [disabled]="saving()">
+        @let nombre = formCategoria.controls.nombre;
+        @let icono = formCategoria.controls.icono;
+        @let descripcion = formCategoria.controls.descripcion;
+
+        <div class="campo-categoria">
+          <label for="categoria-nombre">Nombre *</label>
+          <input
+            id="categoria-nombre"
+            class="ug-input"
+            type="text"
+            formControlName="nombre"
+            placeholder="Ej. Cultura"
+            required
+            [attr.aria-invalid]="nombre.touched && nombre.invalid"
+            [attr.aria-describedby]="nombre.touched && nombre.invalid ? 'error-nombre' : null"
+          />
+
+          @if (nombre.touched && nombre.invalid) {
+            <small id="error-nombre" class="campo-error">
+              @if (nombre.hasError('required')) {
+                Ingresa el nombre de la categoría.
+              } @else if (nombre.hasError('minlength')) {
+                Escribe al menos 3 caracteres.
+              } @else if (nombre.hasError('maxlength')) {
+                Usa como máximo 50 caracteres.
+              } @else if (nombre.hasError('pattern')) {
+                Usa letras, números y espacios entre palabras.
+              }
+            </small>
+          }
+        </div>
+
+        <div class="campo-categoria">
+          <label for="categoria-icono">Ícono *</label>
+          <div class="selector-icono">
+            <select
+                id="categoria-icono"
+                class="ug-input"
+                formControlName="icono"
+                required
+                [attr.aria-invalid]="icono.touched && icono.invalid"
+                [attr.aria-describedby]="icono.touched && icono.invalid ? 'error-icono' : null">
+                <option value="">Selecciona un ícono</option>
+
+                @for (option of icons; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+                }
+
+                @if (extraIcon) {
+                <option [value]="extraIcon">{{ extraIcon }}</option>
+                }
+            </select>
+
+            @if (icono.value; as selectedIcon) {
+                <span class="vista-previa-icono" aria-hidden="true">
+                <mat-icon fontSet="material-symbols-outlined">
+                    {{ selectedIcon }}
+                </mat-icon>
+                </span>
+            }
+            </div>
+
+          @if (icono.touched && icono.hasError('required')) {
+            <small id="error-icono" class="campo-error">
+              Selecciona un ícono.
+            </small>
+          }
+        </div>
+
+        <div class="campo-categoria campo-categoria-ancho">
+          <label for="categoria-descripcion">Descripción *</label>
+          <textarea
+            id="categoria-descripcion"
+            class="ug-input"
+            formControlName="descripcion"
+            rows="3"
+            placeholder="Ej. Talleres, exposiciones y conciertos universitarios."
+            required
+            [attr.aria-invalid]="descripcion.touched && descripcion.invalid"
+            [attr.aria-describedby]="descripcion.touched && descripcion.invalid ? 'error-descripcion' : null"
+          ></textarea>
+
+          @if (descripcion.touched && descripcion.invalid) {
+            <small id="error-descripcion" class="campo-error">
+              @if (descripcion.hasError('required')) {
+                Ingresa una descripción.
+              } @else if (descripcion.hasError('minlength')) {
+                Escribe al menos 10 caracteres.
+              } @else if (descripcion.hasError('maxlength')) {
+                Usa como máximo 200 caracteres.
+              }
+            </small>
+          }
+        </div>
+
+        <label class="check-categoria">
+          <input type="checkbox" formControlName="activa" />
+          Categoría activa
+        </label>
+      </fieldset>
+
+      @if (formError()) {
+        <p class="ug-status ug-status-danger alerta-categoria" role="alert">
+          {{ formError() }}
+        </p>
+      }
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="dialogo-categoria-acciones">
+      <button
+        type="button"
+        class="ug-btn ug-btn-secondary"
+        mat-dialog-close
+        [disabled]="saving()">
+        Cancelar
+      </button>
+
+      <button
+        type="submit"
+        class="ug-btn ug-btn-primary"
+        [disabled]="saving()">
+        @if (saving()) {
+          Guardando…
+        } @else {
+          {{ editingId === null ? 'Guardar categoría' : 'Guardar cambios' }}
+        }
+      </button>
+    </mat-dialog-actions>
+  </form>
+</ng-template>
