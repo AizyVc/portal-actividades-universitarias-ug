@@ -1,0 +1,47 @@
+:host {
+  display: flex;
+  min-width: 0;
+}
+
+.card-general {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--ug-color-border);
+  border-radius: var(--ug-radius-lg);
+  background: var(--ug-color-surface);
+  color: var(--ug-color-text);
+  font-family: var(--ug-font-family);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* Imagen de la tarjeta */
+.card-imagen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Contenido de la tarjeta */
+mat-card-content.card-contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.card-contenido h3 {
+  margin: 0 0 9px;
+  font-size: 19px;
+  color: var(--ug-color-primary);
+  overflow-wrap: anywhere;
+}
+
+.card-descripcion {
+  margin: 0 0 18px;
+  color: var(--ug-color-text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}

@@ -40,14 +40,16 @@ export class ActividadesCrud {
   readonly actividadesCargadas = signal(false);
   readonly categoriasCargadas = signal(false);
   readonly organizadoresCargados = signal(false);
-  readonly listo = computed(() => this.actividadesCargadas() &&
-    this.categoriasCargadas() && this.organizadoresCargados());
+
+  readonly listo = computed(() =>
+    this.actividadesCargadas() && this.categoriasCargadas() && this.organizadoresCargados()
+  );
 
   editingId: string | null = null;
   categoriaOriginal = '';
   organizadorOriginal = '';
 
-  // Listado y búsqueda por nombre
+  // Búsqueda de actividades
   readonly filteredActividades = computed(() => {
     const term = this.searchTerm();
     return this.actividades().filter(actividad =>
@@ -55,7 +57,7 @@ export class ActividadesCrud {
     );
   });
 
-  // Formulario para registrar y editar actividades
+  // Formulario y validaciones
   readonly formActividad = this.formBuilder.nonNullable.group({
     nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(90)]],
     descripcion: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(250)]],
@@ -66,13 +68,14 @@ export class ActividadesCrud {
     lugar: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(120)]],
     cupos: [1, [Validators.required, Validators.min(1), Validators.pattern(/^\d+$/)]],
     activo: [true],
+    imagen: ['', Validators.pattern(/^https?:\/\/[^\s]+$/i)],
   });
 
   ngOnInit(): void {
     this.cargarDatos();
   }
 
-  // Consultar los tres servicios del proyecto
+  // Cargar actividades, categorías y organizadores
   cargarDatos(): void {
     this.error.set('');
     this.actividadesCargadas.set(false);
@@ -86,6 +89,7 @@ export class ActividadesCrud {
       },
       error: () => this.error.set('No se pudieron cargar las actividades. Verifica JSON Server.'),
     });
+
     this.categoriasService.getCategorias().subscribe({
       next: categorias => {
         this.categorias.set(categorias);
@@ -93,6 +97,7 @@ export class ActividadesCrud {
       },
       error: () => this.error.set('No se pudieron cargar las categorías. Verifica JSON Server.'),
     });
+
     this.organizadoresService.getOrganizadores().subscribe({
       next: organizadores => {
         this.organizadores.set(organizadores);
@@ -106,7 +111,7 @@ export class ActividadesCrud {
     this.searchTerm.set(input.value.trim().toLowerCase());
   }
 
-  // Mostrar nombres en lugar de identificadores
+  // Obtener nombres de categorías y organizadores
   nombreCategoria(id: string): string {
     return this.categorias().find(c => String(c.id) === id)?.nombre ?? 'Sin categoría disponible';
   }
@@ -116,16 +121,19 @@ export class ActividadesCrud {
   }
 
   categoriaDisponible(categoria: Categoria): boolean {
-    return categoria.id != null && (categoria.activa || String(categoria.id) === this.categoriaOriginal);
+    return categoria.id != null &&
+      (categoria.activa || String(categoria.id) === this.categoriaOriginal);
   }
 
   organizadorDisponible(organizador: Organizadores): boolean {
-    return organizador.id != null && (organizador.activo || organizador.id === this.organizadorOriginal);
+    return organizador.id != null &&
+      (organizador.activo || organizador.id === this.organizadorOriginal);
   }
 
-  // Abrir formulario de registro
+  // Registrar actividad
   openNewActividad(): void {
     if (!this.listo()) return;
+
     this.editingId = null;
     this.categoriaOriginal = '';
     this.organizadorOriginal = '';
@@ -133,16 +141,23 @@ export class ActividadesCrud {
     this.openActividadModal();
   }
 
-  // Abrir formulario de edición
+  // Editar actividad
   openEditActividad(actividad: Actividad): void {
     if (!this.listo() || actividad.id == null) return;
+
     this.editingId = actividad.id;
     this.categoriaOriginal = actividad.categoriaId;
     this.organizadorOriginal = actividad.organizadorId;
-    this.formActividad.reset(actividad);
+
+    this.formActividad.reset({
+      ...actividad,
+      imagen: actividad.imagen ?? ''
+    });
+
     this.openActividadModal();
   }
 
+  // Abrir ventana del formulario
   private openActividadModal(): void {
     this.formError.set('');
     this.modalRef = this.dialog.open(this.actividadModalTemplate, {
@@ -151,10 +166,10 @@ export class ActividadesCrud {
     });
   }
 
-  // Guardar una nueva actividad o actualizar la existente
+  // Guardar o actualizar actividad
   saveActividad(): void {
     const modalRef = this.modalRef;
-    if (!modalRef || this.saving()) return;
+   if (!modalRef || this.saving()) return;
 
     const { nombre, descripcion, lugar } = this.formActividad.controls;
     nombre.setValue(nombre.value.trim());
@@ -170,11 +185,17 @@ export class ActividadesCrud {
 
     const data: Actividad = this.formActividad.getRawValue();
     const id = this.editingId;
-    if (!this.categorias().some(c => String(c.id) === data.categoriaId && this.categoriaDisponible(c))) {
+
+    if (!this.categorias().some(c =>
+      String(c.id) === data.categoriaId && this.categoriaDisponible(c)
+    )) {
       this.formError.set('Selecciona una categoría disponible.');
       return;
     }
-    if (!this.organizadores().some(o => o.id === data.organizadorId && this.organizadorDisponible(o))) {
+
+    if (!this.organizadores().some(o =>
+      o.id === data.organizadorId && this.organizadorDisponible(o)
+    )) {
       this.formError.set('Selecciona un organizador disponible.');
       return;
     }
@@ -185,13 +206,21 @@ export class ActividadesCrud {
 
     this.saving.set(true);
     modalRef.disableClose = true;
+
     request.subscribe({
       next: savedActividad => {
-        this.actividades.update(actividades => id === null
-          ? [...actividades, savedActividad]
-          : actividades.map(a => a.id === id ? savedActividad : a));
+        this.actividades.update(actividades =>
+          id === null
+            ? [...actividades, savedActividad]
+            : actividades.map(a => a.id === id ? savedActividad : a)
+        );
+
         this.error.set('');
-        this.mensaje.set(id === null ? 'Actividad registrada correctamente.' : 'Actividad actualizada correctamente.');
+        this.mensaje.set(id === null
+          ? 'Actividad registrada correctamente.'
+          : 'Actividad actualizada correctamente.'
+        );
+
         this.saving.set(false);
         modalRef.close();
       },
@@ -203,21 +232,26 @@ export class ActividadesCrud {
     });
   }
 
-  // Confirmar y eliminar una actividad
+  // Eliminar actividad
   deleteActividad(actividad: Actividad): void {
     const id = actividad.id;
     if (id == null || this.deleting()) return;
 
     this.confirmationService.confirmar(
       'Eliminar actividad',
-      `¿Deseas eliminar la actividad «${actividad.nombre}»?`,
+      `¿Deseas eliminar la actividad «${actividad.nombre}»?`
     ).subscribe(confirmed => {
       if (!confirmed || this.deleting()) return;
+
       this.deleting.set(true);
       this.mensaje.set('');
+
       this.actividadesService.deleteActividad(id).subscribe({
         next: () => {
-          this.actividades.update(actividades => actividades.filter(a => a.id !== id));
+          this.actividades.update(actividades =>
+            actividades.filter(a => a.id !== id)
+          );
+
           this.error.set('');
           this.mensaje.set('Actividad eliminada correctamente.');
           this.deleting.set(false);

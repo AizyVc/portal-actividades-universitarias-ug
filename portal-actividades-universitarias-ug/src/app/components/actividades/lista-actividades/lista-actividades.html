@@ -1,0 +1,102 @@
+<div class="pagina-actividades">
+  <div class="contenido-actividades">
+    <header class="encabezado-seccion">
+      <span class="etiqueta-superior">ACTIVIDADES UNIVERSITARIAS</span>
+      <h1>Explora nuestras actividades</h1>
+      <p>Descubre las actividades culturales, deportivas y de bienestar de la universidad.</p>
+    </header>
+
+    @if (error()) {
+      <app-alerta-mensaje tipo="error"
+        [mensaje]="error() + 'Verifica la conexión con JSON Server.'" [cerrable]="false" />
+      <button type="button" class="ug-btn ug-btn-secondary reintentar"
+        [disabled]="cargando()" (click)="cargarDatos()">
+        Reintentar carga
+      </button>
+    }
+
+    <section class="ug-card tarjeta-listado" aria-labelledby="titulo-listado">
+      <div class="titulo-listado">
+        <div>
+          <h2 id="titulo-listado">Actividades disponibles</h2>
+          <p>Consulta los detalles de las actividades habilitadas.</p>
+        </div>
+        <span class="total-registros">{{ actividades().length }} actividades</span>
+      </div>
+
+      <!-- Buscador y filtro -->
+      <div class="barra-herramientas">
+        <div class="campo-busqueda">
+          <label for="buscar-actividad">Buscar actividad</label>
+          <input #busq id="buscar-actividad" type="search" class="ug-input"
+            placeholder="Buscar actividad por nombre..." (input)="searchActividades(busq)" />
+        </div>
+
+        <div class="campo-filtro">
+          <label for="filtrar-categoria">Categoría</label>
+          <select #filtro id="filtrar-categoria" class="ug-input"
+            [value]="categoriaSeleccionada()" (change)="filtrarCategoria(filtro)">
+            <option value="">Todas las categorías</option>
+            @for (categoria of categorias(); track categoria.id) {
+              @if (categoria.id != null) {
+                <option [value]="categoria.id">{{ categoria.nombre }}</option>
+              }
+            }
+          </select>
+        </div>
+
+        <span class="contador" aria-live="polite">
+          Mostrando {{ filteredActividades().length }} actividades
+        </span>
+      </div>
+
+      <!-- Listado de actividades -->
+      @if (cargando()) {
+        <p class="mensaje-listado" role="status">Cargando actividades...</p>
+      } @else {
+        <div class="grid-actividades">
+          @for (actividad of filteredActividades(); track actividad.id) {
+            <app-card-general [titulo]="actividad.nombre"
+              [descripcion]="actividad.descripcion" [imagen]="actividad.imagen ?? ''">
+
+              <div card-encabezado class="actividad-encabezado">
+                <span class="categoria">{{ nombreCategoria(actividad.categoriaId) }}</span>
+                <span class="ug-status ug-status-success">Activa</span>
+              </div>
+
+              <dl class="detalles">
+                <div>
+                  <dt>Fecha</dt>
+                  <dd>{{ actividad.fecha }}</dd>
+                </div>
+                <div>
+                  <dt>Hora</dt>
+                  <dd>{{ actividad.hora }}</dd>
+                </div>
+                <div class="detalle-ancho">
+                  <dt>Lugar</dt>
+                  <dd>{{ actividad.lugar }}</dd>
+                </div>
+                <div class="detalle-ancho">
+                  <dt>Organizador</dt>
+                  <dd>{{ nombreOrganizador(actividad.organizadorId) }}</dd>
+                </div>
+              </dl>
+
+              <div class="pie-actividad">
+                <span>Capacidad total</span>
+                <strong>{{ actividad.cupos }} cupos</strong>
+              </div>
+            </app-card-general>
+          } @empty {
+            @if (!error()) {
+              <p class="mensaje-listado">
+                No se encontraron actividades con los criterios seleccionados.
+              </p>
+            }
+          }
+        </div>
+      }
+    </section>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<mat-card appearance="outlined" class="card-general">
+  @if (imagen()) {
+    <img class="card-imagen" [src]="imagen()" [alt]="titulo()" loading="lazy" />
+  }
+  <mat-card-content class="card-contenido">
+    <ng-content select="[card-encabezado]"></ng-content>
+    <h3>{{ titulo() }}</h3>
+    @if (descripcion()) {
+      <p class="card-descripcion">{{ descripcion() }}</p>
+    }
+    <ng-content></ng-content>
+  </mat-card-content>
+</mat-card>
