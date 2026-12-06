@@ -15,8 +15,8 @@
       </button>
     </header>
 
-    @if (error()) {
-      <p class="ug-status ug-status-danger" role="alert">{{ error() }}</p>
+    @if (feedbackUI(); as msg) {
+      <app-alerta-mensaje [tipo]="msg.tipo" [mensaje]="msg.texto" (cerrar)="feedbackUI.set(null)"/>
     }
 
     <section class="ug-card tarjeta-listado">

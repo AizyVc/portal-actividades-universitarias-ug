@@ -1,21 +1,15 @@
-import {
-  Component,
-  TemplateRef,
-  ViewChild,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import {Component,TemplateRef,ViewChild,computed,inject,signal,} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialog, MatDialogModule, type MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import type { Categoria } from '../../../models/Categoria';
 import { CategoriasService } from '../../../services/categorias-json';
 import { ConfirmacionService } from '../../../services/confirmacion';
+import {AlertaMensaje,type TipoAlerta,} from '../../shared/alerta-mensaje/alerta-mensaje';
 
 @Component({
   selector: 'app-crud-categorias',
-  imports: [MatIconModule, MatDialogModule, ReactiveFormsModule],
+  imports: [MatIconModule, MatDialogModule, ReactiveFormsModule, AlertaMensaje],
   templateUrl: './crud-categorias.html',
   styleUrl: './crud-categorias.css',
 })
@@ -32,7 +26,7 @@ export class CrudCategorias {
 
   readonly categorias = signal<Categoria[] | null>(null);
   readonly searchTerm = signal('');
-  readonly error = signal('');
+  readonly feedbackUI = signal<{ tipo: TipoAlerta; texto: string } | null>(null);
   readonly formError = signal('');
   readonly saving = signal(false);
 
@@ -75,7 +69,7 @@ export class CrudCategorias {
   ngOnInit(): void {
     this.categoriasService.getCategorias().subscribe({
       next: (categorias) => this.categorias.set(categorias),
-      error: () => this.error.set('No se pudieron cargar las categorías.'),
+      error: () => this.feedbackUI.set({tipo: 'error',texto: 'No se pudieron cargar las categorías.',}),
     });
   }
 
@@ -119,9 +113,11 @@ export class CrudCategorias {
     nombre.setValue(nombre.value.trim());
     descripcion.setValue(descripcion.value.trim());
     this.formError.set('');
+    this.feedbackUI.set(null);
 
     if (this.formCategoria.invalid) {
       this.formCategoria.markAllAsTouched();
+      this.formError.set('Revisa los campos marcados antes de guardar.');
       return;
     }
 
@@ -147,7 +143,9 @@ export class CrudCategorias {
               );
         });
 
-        this.error.set('');
+        this.feedbackUI.set({tipo: 'exito',texto: id === null
+          ? 'Categoría registrada correctamente.': 'Categoría actualizada correctamente.',
+        });
         this.saving.set(false);
         modalRef.close();
       },
@@ -165,24 +163,23 @@ export class CrudCategorias {
     const id = categoria.id;
     if (id == null) return;
 
-    this.confirmationService.confirmar(
-      'Eliminar categoría',
-      `¿Deseas eliminar la categoría «${categoria.nombre}»?`,
+    this.confirmationService.confirmar('Eliminar categoría',`¿Deseas eliminar la categoría «${categoria.nombre}»?`,
     ).subscribe((confirmed) => {
       if (!confirmed) return;
+
+      this.feedbackUI.set(null);
 
       this.categoriasService.deleteCategoria(id).subscribe({
         next: () => {
           this.categorias.update((categorias) =>
             (categorias ?? []).filter((item) => item.id !== id),
           );
-          this.error.set('');
+
+          this.feedbackUI.set({tipo: 'exito',texto: 'Categoría eliminada correctamente.',});
         },
-        error: () => {
-          this.error.set(
-            'No se pudo eliminar la categoría. Verifica la conexión con json-server.',
-          );
-        },
+        error: () => this.feedbackUI.set({tipo: 'error',
+          texto: 'No se pudo eliminar la categoría. Verifica la conexión con JSON Server.',
+        }),
       });
     });
   }
