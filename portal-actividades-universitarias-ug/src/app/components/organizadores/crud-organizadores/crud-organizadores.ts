@@ -1,6 +1,5 @@
 import { Component, TemplateRef, ViewChild, computed, inject, signal } from '@angular/core';
 
-import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialog, MatDialogModule, type MatDialogRef } from '@angular/material/dialog';
 
@@ -10,7 +9,7 @@ import { ConfirmacionService } from '../../../services/confirmacion';
 
 @Component({
     selector: 'app-crud-organizadores',
-    imports: [ DatePipe, MatDialogModule, ReactiveFormsModule],
+    imports: [ MatDialogModule, ReactiveFormsModule],
     templateUrl: './crud-organizadores.html',
     styleUrl: './crud-organizadores.css',
 })

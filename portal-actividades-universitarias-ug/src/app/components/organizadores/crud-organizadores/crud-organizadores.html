@@ -1,3 +1,267 @@
 <div class="pagina-organizadores">
-    <div class="contenido-organizadores"></div>
+    <div class="contenido-organizadores">
+        <header class="encabezado-seccion">
+            <div>
+                <h1>Gestionar organizadores</h1>
+                <p>Administra la información de los organizadores registrados.</p>
+            </div>
+
+            <button type="button" class="ug-btn ug-btn-primary" (click)="openNewOrganizador()"> + Nuevo
+                organizador</button>
+        </header>
+
+
+        @if (error()) {
+        <p class="ug-status ug-status-danger" role="alert">{{ error() }}</p>
+        }
+
+        <section class="ug-card tarjeta-listado">
+            <div class="titulo-listado">
+                <div>
+                    <h2>Organizadores registrados</h2>
+                    <p>Consulta y administra los registros existentes.</p>
+                </div>
+
+                <span class="total-registros">
+                    {{ organizadores().length }} organizadores
+                </span>
+            </div>
+
+            <div class="barra-herramientas">
+                <input #busq class="ug-input" type="search" aria-label="Buscar organizador"
+                    placeholder="Buscar por nombre, correo, teléfono o cargo..." (input)="searchOrganizadores(busq)" />
+
+                <span class="contador">
+                    Mostrando {{ filteredOrganizadores().length }} organizadores
+                </span>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table class="ug-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Nombre completo</th>
+                            <th scope="col">Correo electrónico</th>
+                            <th scope="col">Teléfono</th>
+                            <th scope="col">Cargo</th>
+                            <th scope="col">Fecha de ingreso</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for (organizador of filteredOrganizadores(); track organizador.id) {
+                        <tr>
+                            <td>
+                                <strong>{{ organizador.nombreCompleto }}</strong>
+                            </td>
+
+                            <td>{{ organizador.correoElectronico }}</td>
+
+                            <td>{{ organizador.telefono }}</td>
+
+                            <td>{{ organizador.cargo }}</td>
+
+                            <td>{{ organizador.fechaIngreso }}</td>
+
+                            <td>
+                                <span class="ug-status" [class.ug-status-success]="organizador.activo"
+                                    [class.ug-status-danger]="!organizador.activo">
+                                    {{ organizador.activo ? 'Activo' : 'Inactivo' }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="acciones-tabla">
+
+                                    <button type="button" class="ug-btn ug-btn-secondary"
+                                        (click)="openEditOrganizador(organizador)">
+                                        Editar
+                                    </button>
+
+                                    <button type="button" class="ug-btn ug-btn-danger"
+                                        (click)="deleteOrganizador(organizador)">
+                                        Eliminar
+                                    </button>
+
+                                </div>
+                            </td>
+                        </tr>
+                        } @empty {
+                        <tr>
+                            <td colspan="7">
+                                No se encontraron organizadores.
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+    </div>
 </div>
+
+<!-- Ventana modal -->
+<ng-template #organizadorModalRef>
+    <div class="dialogo-organizador-encabezado">
+        <div>
+            <span class="etiqueta-superior">GESTIÓN DE ORGANIZADORES</span>
+            <h2 mat-dialog-title>
+                {{ editingId === null ? 'Nuevo organizador' : 'Editar organizador' }}
+            </h2>
+        </div>
+
+        <button type="button" class="dialogo-organizador-cerrar" mat-dialog-close [disabled]="saving()"
+            aria-label="Cerrar formulario">
+            ×
+        </button>
+    </div>
+
+    <!-- Formulario -->
+    <form [formGroup]="formOrganizador" (ngSubmit)="saveOrganizador()" novalidate>
+        <mat-dialog-content class="dialogo-organizador-contenido">
+            <fieldset class="campos-organizador" [disabled]="saving()">
+                @let nombre = formOrganizador.controls.nombreCompleto;
+                @let correo = formOrganizador.controls.correoElectronico;
+                @let telefono = formOrganizador.controls.telefono;
+                @let cargo = formOrganizador.controls.cargo;
+                @let fechaIngreso = formOrganizador.controls.fechaIngreso;
+                
+                <!-- Campo de nombre completo -->
+                <div class="campo-organizador campo-organizador-ancho">
+                    <label for="organizador-nombre">Nombre completo *</label>
+                    
+                    <input id="organizador-nombre" class="ug-input" type="text" formControlName="nombreCompleto"
+                        placeholder="Ej. Juan Pérez" required [attr.aria-invalid]="nombre.touched && nombre.invalid"
+                        [attr.aria-describedby]="nombre.touched && nombre.invalid ? 'error-nombre' : null" />
+
+                    @if (nombre.touched && nombre.invalid) {
+                    <small id="error-nombre" class="campo-error">
+                        @if (nombre.hasError('required')) {
+                        Ingresa el nombre completo.
+                        } @else if (nombre.hasError('minlength')) {
+                        Escribe al menos 3 caracteres.
+                        } @else if (nombre.hasError('maxlength')) {
+                        Usa como máximo 90 caracteres.
+                        } @else if (nombre.hasError('pattern')) {
+                        Utiliza letras, números y espacios entre palabras.
+                        }
+                    </small>
+                    }
+                </div>
+
+                <!-- Campo correo electrónico -->
+                <div class="campo-organizador">
+                    <label for="organizador-correo">Correo electrónico *</label>
+
+                    <input id="organizador-correo" class="ug-input" type="email" formControlName="correoElectronico"
+                        placeholder="ejemplo@correo.com" required [attr.aria-invalid]="correo.touched && correo.invalid"
+                        [attr.aria-describedby]="correo.touched && correo.invalid ? 'error-correo' : null" />
+
+                    @if (correo.touched && correo.invalid) {
+                    <small id="error-correo" class="campo-error">
+                        @if (correo.hasError('required')) {
+                        Ingresa el correo electrónico.
+                        } @else if (correo.hasError('email')) {
+                        Ingresa un correo electrónico válido.
+                        } @else if (correo.hasError('maxlength')) {
+                        Usa como máximo 90 caracteres.
+                        }
+                    </small>
+                    }
+                </div>
+
+                <!-- Campo Teléfono -->
+                <div class="campo-organizador">
+                    <label for="organizador-telefono">Teléfono *</label>
+
+                    <input id="organizador-telefono" class="ug-input" type="tel" formControlName="telefono"
+                        placeholder="Ej. 0991234567" maxlength="10" required
+                        [attr.aria-invalid]="telefono.touched && telefono.invalid"
+                        [attr.aria-describedby]="telefono.touched && telefono.invalid ? 'error-telefono' : null" />
+
+                    @if (telefono.touched && telefono.invalid) {
+                    <small id="error-telefono" class="campo-error">
+                        @if (telefono.hasError('required')) {
+                        Ingresa el número de teléfono.
+                        } @else if (telefono.hasError('pattern')) {
+                        El teléfono debe contener exactamente 10 dígitos.
+                        }
+                    </small>
+                    }
+                </div>
+
+                <!-- Campo cargo -->
+                <div class="campo-organizador">
+                    <label for="organizador-cargo">Cargo *</label>
+
+                    <select id="organizador-cargo" class="ug-input" formControlName="cargo" required
+                        [attr.aria-invalid]="cargo.touched && cargo.invalid"
+                        [attr.aria-describedby]="cargo.touched && cargo.invalid ? 'error-cargo' : null">
+
+                        <option value="">Selecciona un cargo</option>
+
+                        @for (opcion of cargos; track opcion.value) {
+                        <option [value]="opcion.value">
+                            {{ opcion.label }}
+                        </option>
+                        }
+                    </select>
+
+                    @if (cargo.touched && cargo.hasError('required')) {
+                    <small id="error-cargo" class="campo-error">
+                        Selecciona un cargo.
+                    </small>
+                    }
+                </div>
+
+                <!-- Campo fecha de ingreso -->
+                <div class="campo-organizador">
+                    <label for="organizador-fecha">Fecha de ingreso *</label>
+
+                    <input id="organizador-fecha" class="ug-input" type="date" formControlName="fechaIngreso" required
+                        [attr.aria-invalid]="fechaIngreso.touched && fechaIngreso.invalid"
+                        [attr.aria-describedby]="fechaIngreso.touched && fechaIngreso.invalid ? 'error-fecha' : null" />
+
+                    @if (fechaIngreso.touched && fechaIngreso.hasError('required')) {
+                    <small id="error-fecha" class="campo-error">
+                        Selecciona la fecha de ingreso.
+                    </small>
+                    }
+                </div>
+
+                <!-- Campo estado -->
+                <label class="check-organizador">
+                    <input type="checkbox" formControlName="activo" />
+                    Organizador activo
+                </label>
+            </fieldset>
+
+            <!-- Error formulario -->
+            @if (formError()) {
+            <p class="ug-status ug-status-danger alerta-organizador" role="alert">
+                {{ formError() }}
+            </p>
+            }
+        </mat-dialog-content>
+
+        <!-- Acciones modal -->
+        <mat-dialog-actions align="end" class="dialogo-organizador-acciones">
+            <button type="button" class="ug-btn ug-btn-secondary" mat-dialog-close [disabled]="saving()">
+                Cancelar
+            </button>
+
+            <button type="submit" class="ug-btn ug-btn-primary" [disabled]="saving()">
+                @if (saving()) {
+                Guardando…
+                } @else {
+                {{ editingId === null ? 'Guardar organizador' : 'Guardar cambios' }}
+                }
+            </button>
+        </mat-dialog-actions>
+    </form>
+</ng-template>
