@@ -195,6 +195,5 @@
       "cupos": 48,
       "activo": true
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
