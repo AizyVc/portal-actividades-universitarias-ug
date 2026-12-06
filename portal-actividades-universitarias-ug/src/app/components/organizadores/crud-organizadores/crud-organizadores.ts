@@ -4,7 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialog, MatDialogModule, type MatDialogRef } from '@angular/material/dialog';
 
 import type { Organizadores } from '../../../models/Organizadores';
-import { OrganizadoresService } from '../../../services/organizadores';
+import { OrganizadoresService } from '../../../services/organizadores-json';
 import { ConfirmacionService } from '../../../services/confirmacion';
 
 @Component({
