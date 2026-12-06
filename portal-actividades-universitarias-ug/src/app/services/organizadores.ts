@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { catchError, map, switchMap, tap, throwError, type Observable } from 'rxjs';
-import type { Organizadores } from '../../models/Organizadores';
+import type { Organizadores } from '../models/Organizadores';
 
 @Injectable({ providedIn: 'root'})
 export class OrganizadoresService {
