@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injectable, signal } from '@angular/core';
-import { catchError, map, switchMap, tap, throwError, type Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { catchError, map, switchMap, throwError, type Observable } from 'rxjs';
 import type { Organizadores } from '../models/Organizadores';
 
 @Injectable({ providedIn: 'root'})
@@ -46,7 +46,7 @@ export class OrganizadoresService {
     }
 
     //--------------------------------
-    // Agregar organizadores
+    // Agregar organizador
     //--------------------------------
     addOrganizador(organizador: Omit<Organizadores, 'id'>): Observable<Organizadores> {
         const validarCorreo = organizador.correoElectronico.trim().toLowerCase();
@@ -66,7 +66,8 @@ export class OrganizadoresService {
                     ...organizador,
                     nombreCompleto: organizador.nombreCompleto.trim(),
                     correoElectronico: validarCorreo,
-                    telefono: organizador.telefono.trim()
+                    telefono: organizador.telefono.trim(),
+                    cargo: organizador.cargo.trim(),
                 });
             }),
 
@@ -75,7 +76,7 @@ export class OrganizadoresService {
     }
 
     //--------------------------------
-    // Actualizar organizadores
+    // Actualizar organizador
     //--------------------------------
     updateOrganizador(organizador: Organizadores): Observable<Organizadores> {
         const validarCorreo = organizador.correoElectronico.trim().toLowerCase();
@@ -96,7 +97,8 @@ export class OrganizadoresService {
                     ...organizador,
                     nombreCompleto: organizador.nombreCompleto.trim(),
                     correoElectronico: validarCorreo,
-                    telefono: organizador.telefono.trim()
+                    telefono: organizador.telefono.trim(),
+                    cargo: organizador.cargo.trim(),
                 });
             }),
 
@@ -106,7 +108,7 @@ export class OrganizadoresService {
     }
 
     //--------------------------------
-    // Eliminar organizadores
+    // Eliminar organizador
     //--------------------------------
     deleteOrganizador(id: number): Observable<void> {
         return this.http.delete<void>(`${this.organizadoresUrl}/${id}`).pipe(
