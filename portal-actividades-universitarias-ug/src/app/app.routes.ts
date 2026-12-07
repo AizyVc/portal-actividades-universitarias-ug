@@ -11,7 +11,7 @@ import { CrudActividades } from './components/actividades/crud-actividades/crud-
 import { ListaActividades } from './components/actividades/lista-actividades/lista-actividades';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'actividades', pathMatch: 'full' },
+  { path: '', redirectTo: 'lista-actividades', pathMatch: 'full' },
 
   { path: 'actividades', component: CrudActividades },
   { path: 'lista-actividades', component: ListaActividades },
